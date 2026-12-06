@@ -1,38 +1,69 @@
 # Sistema de Cargas Automáticas
 
-La interfaz de la aplicación queda enfocada exclusivamente en **Cargas Automáticas**: permite detectar archivos, administrar sus mapeos de campaña y lista, procesar cargas de Genesys Engage y consultar la bitácora desde una pestaña independiente. Cada archivo también tiene una acción para cargar sin borrar registros previos. `main.py` importa únicamente este módulo además de los servicios compartidos de inicio. Las integraciones de GoContact y Genesys Cloud están temporalmente inhabilitadas.
+Aplicación enfocada exclusivamente en **Cargas Automáticas** para **Genesys Engage**. Permite detectar y seleccionar archivos, administrar mapeos de campaña y lista, ejecutar cargas (incluyendo cargas incrementales sin borrar registros previos) y consultar la bitácora desde una pestaña independiente.
 
-La verificación de versiones y la actualización remota también están deshabilitadas mientras el proyecto se use localmente.
+---
 
-Los demás módulos se conservan en el código fuente, pero ya no se importan al iniciar ni se muestran en la interfaz.
+## Alcance y estado actual
 
-## Detección de archivos
+* **Módulo activo:** **Cargas Automáticas** (detección/selección de archivos, administración de mapeos campaña/lista, ejecución de cargas a Genesys Engage y bitácora en pestaña independiente).
+* **Acción incremental:** Cada archivo cuenta con una opción para cargar **sin borrar registros previos**.
+* **Punto de entrada (`main.py`):** Importa únicamente el módulo de Cargas Automáticas junto con los servicios compartidos de inicio.
+* **Funciones deshabilitadas temporalmente:**
+  * Integraciones de **GoContact** y **Genesys Cloud**.
+  * Verificación de versiones y actualización remota (deshabilitadas durante el uso local).
 
-El ZIP debe estar en `Descargas`, incluir la fecha del día en formato `AAAAMMDD` y corresponder a Genesys Engage (nombre con `ENGAGE`). Dentro del ZIP se aceptan CSV cuyo nombre comience con `CL_CCM` (COPPEL) o `CL_CBM` (BANCO), opcionalmente precedidos por una fecha de ocho dígitos. Por ejemplo: `04122026_CL_CCM_CLCN_2_A_A.csv` y `05122026_CL_CBM_CLCN_1_A_1_1.csv`. La interfaz identifica cada lista con una etiqueta COPPEL o BANCO.
+---
 
-En la tabla de archivos detectados se procesan ZIP de Genesys Engage. Se quita el prefijo de fecha de cada CSV. Si un CSV pertenece a un grupo dividido (`nombre`, `nombre_2`, `nombre_3`), se muestran y cargan como `nombre_1`, `nombre_2`, `nombre_3`, manteniendo el nombre original del ZIP para extraer el contenido correcto. El ZIP original no se modifica.
+## Detección y reglas de archivos
 
-Junto a **Consultar archivos** se puede seleccionar manualmente uno o más CSV/ZIP o una carpeta. De los ZIP y carpetas se agregan los CSV que comiencen con `CL_CCM` o `CL_CBM`; los archivos CSV seleccionados se cargan directamente sin tener que copiarlos a Descargas.
+### Origen automático (`Descargas`)
+* Se procesan archivos **ZIP** ubicados en la carpeta `Descargas` cuyo nombre contenga `ENGAGE` e incluya la fecha del día en formato `AAAAMMDD`.
+* Dentro del ZIP se aceptan archivos **CSV** cuyo nombre comience con:
+  * `CL_CCM` → Etiquetado como **COPPEL**
+  * `CL_CBM` → Etiquetado como **BANCO**
+* Los nombres de los CSV pueden venir opcionalmente precedidos por una fecha de ocho dígitos (por ejemplo: `CL_CCM_CLCN_2_A_A.csv` o `CL_CBM_CLCN_1_A_1_1.csv`).
 
-Las variantes BTTC de una misma base (`..._A_BTTC`, `..._B_BTTC`, etc.) se envían a una CallingList común terminada en `_BTC` (por ejemplo, `CL_CCM_CLCN_18_BTC`). Se numeran en una secuencia compartida por base, ordenadas por letra A-Z y luego por parte; por ejemplo, `A_BTTC` queda `_1`, `B_BTTC` `_2` y `B_BTTC_2` `_3`. La secuencia se usa también para que solo la primera carga reemplace la lista y las siguientes agreguen sus registros. Si no existe la CallingList `_BTC` en la campaña, la carga se bloquea.
+### Normalización y grupos divididos
+* En la tabla de archivos detectados se muestran y procesan los CSV provenientes de ZIP de Genesys Engage removiendo el prefijo de fecha.
+* Si un CSV pertenece a un grupo dividido (`nombre`, `nombre_2`, `nombre_3`), se muestra y carga como `nombre_1`, `nombre_2`, `nombre_3`, conservando internamente el nombre original del ZIP para extraer el contenido.
+* El archivo **ZIP original nunca se modifica**.
 
-La tabla permite buscar por nombre/base (por ejemplo, `CLCN`) y filtrar por estado del mapeo. Los archivos se muestran en orden alfanumérico natural y las cargas manuales y diarias se ejecutan en secuencia, sin paralelismo.
+### Carga manual
+* Junto a **Consultar archivos** es posible seleccionar manualmente:
+  * Uno o más archivos **CSV** o **ZIP**.
+  * Una **carpeta**.
+* De los ZIP y carpetas se extraen/agregan los CSV que inicien con `CL_CCM` o `CL_CBM`.
+* Los CSV seleccionados manualmente se cargan directamente sin necesidad de copiarlos a `Descargas`.
 
-Si no se puede guardar un mapeo, la bitácora de la interfaz muestra el error detallado de PostgreSQL.
+### Variantes BTTC y lista común `_BTC`
+* Las variantes BTTC de una misma base (`..._A_BTTC`, `..._B_BTTC`, etc.) se dirigen a una **CallingList** común terminada en `_BTC` (ejemplo: `CL_CCM_CLCN_18_BTC`).
+* Se numeran en una secuencia compartida por base, ordenadas alfabéticamente por letra (`A–Z`) y luego por parte:
+  * `A_BTTC` → `_1`
+  * `B_BTTC` → `_2`
+  * `B_BTTC_2` → `_3`
+* La secuencia controla el modo de carga: **solo la primera carga reemplaza la lista**; las cargas posteriores de la secuencia **agregan** registros.
+* Si no existe la CallingList `_BTC` en la campaña correspondiente, la carga se **bloquea**.
+
+### Búsqueda, filtros, ejecución y bitácora
+* **Búsqueda y filtro:** La tabla permite buscar por nombre o base (por ejemplo, `CLCN`) y filtrar por estado del mapeo.
+* **Orden y ejecución:** Los archivos se muestran en **orden alfanumérico natural**. Tanto las cargas manuales como las diarias se ejecutan **en secuencia (sin paralelismo)**.
+* **Errores de mapeo / base de datos:** Si no es posible guardar un mapeo, la bitácora de la interfaz muestra el error detallado devuelto por **PostgreSQL**.
+
+---
+
 ## Compilación para distribución
 
-Abre Windows Terminal o PowerShell y ejecuta estos comandos desde la carpeta del proyecto:
+Abre **Windows Terminal** o **PowerShell** y ejecuta los siguientes comandos desde la carpeta del proyecto:
 
 ```powershell
 cd C:\Sistema-auto-cargas
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1 (Si no se puede cargar el archivo C:\Sistema-auto-cargas\.venv\Scripts\Activate.ps1 porque
-la ejecución de scripts está deshabilitada en este sistema. Coloca esto: Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process)
+
+# Si la ejecución de scripts está bloqueada en el sistema, ejecuta primero:
+# Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+.\.venv\Scripts\Activate.ps1
+
 python -m pip install --upgrade pip
 python -m pip install -r .\requirements.txt
 python -m PyInstaller --noconfirm .\Sistema-auto-cargas.spec
-```
-
-El ejecutable se genera en `dist\Procesos_CC_MX.exe`. Si ya tienes un entorno virtual con las dependencias instaladas, basta con ejecutar el último comando desde la carpeta del proyecto.
-
-La aplicación lee la configuración externa desde un archivo `.env` ubicado junto al ejecutable. Coloca allí el archivo con la configuración del entorno; no se incluye en el ejecutable.
