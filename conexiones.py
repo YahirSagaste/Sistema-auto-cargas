@@ -75,19 +75,19 @@ class Conexiones:
             print(f"Error al conectar a SFTP {host}: {e}")
             return None, None
 
-    @staticmethod
-    def obtener_sftp_mexico():
-        return Conexiones._crear_sftp(
-            os.getenv("SFTP_HOST_MEX"), os.getenv("SFTP_PORT_MEX"),
-            os.getenv("SFTP_USER_MEX"), os.getenv("SFTP_PASS_MEX"),
-        )
+    #@staticmethod
+    #def obtener_sftp_mexico():
+    #   return Conexiones._crear_sftp(
+    #       os.getenv("SFTP_HOST_MEX"), os.getenv("SFTP_PORT_MEX"),
+    #       os.getenv("SFTP_USER_MEX"), os.getenv("SFTP_PASS_MEX"),
+    #   )
 
-    # @staticmethod
-    # def obtener_sftp_254():
-    #     return Conexiones._crear_sftp(
-    #         os.getenv("SFTP_HOST_254"), os.getenv("SFTP_PORT_254"),
-    #         os.getenv("SFTP_USER_254"), os.getenv("SFTP_PASS_254"),
-    #     )
+     @staticmethod
+     def obtener_sftp_254():
+         return Conexiones._crear_sftp(
+             os.getenv("SFTP_HOST_254"), os.getenv("SFTP_PORT_254"),
+             os.getenv("SFTP_USER_254"), os.getenv("SFTP_PASS_254"),
+        )
     
     # Las conexiones FTPS heredadas no tienen llamadas activas. La carga de
     # listas Engage actual se realiza por HTTPS en integrations/engage_api.py.

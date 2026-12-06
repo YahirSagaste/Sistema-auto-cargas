@@ -71,11 +71,11 @@ def check_for_updates():
     ssh = None
     try:
         log.info("Buscando actualizaciones en el servidor.")
-        sftp, ssh = Conexiones.obtener_sftp_mexico()
+        sftp, ssh = Conexiones.obtener_sftp_254()
         if not sftp:
             return {"update_available": False}
 
-        with sftp.open("/home/reportes/tmp/actualizaciones/version.txt", "r") as version_file:
+        with sftp.open("/sysx/basecreacion/Coppel/actualizaciones/version.txt", "r") as version_file:
             remote_version = float(version_file.read().strip())
 
         if remote_version > current_version:
@@ -103,13 +103,13 @@ def perform_update():
     sftp = None
     ssh = None
     try:
-        sftp, ssh = Conexiones.obtener_sftp_mexico()
+        sftp, ssh = Conexiones.obtener_sftp_254()
         if not sftp:
             return
 
         exe_actual = sys.executable
         directorio_actual = os.path.dirname(exe_actual)
-        archivo_viejo = os.path.join(directorio_actual, "Procesos_CC_MX.old")
+        archivo_viejo = os.path.join(directorio_actual, "Sistema_Auto_Cargas.old")
         env_local = os.path.join(directorio_actual, ".env")
 
         if os.path.exists(archivo_viejo):
@@ -121,14 +121,14 @@ def perform_update():
         os.rename(exe_actual, archivo_viejo)
         try:
             sftp.get(
-                "/home/reportes/tmp/actualizaciones/Procesos_CC_MX.exe",
+                "/sysx/basecreacion/Coppel/actualizaciones/Sistema_Auto_Cargas.exe",
                 exe_actual,
             )
             try:
                 if os.path.exists(env_local):
                     os.remove(env_local)
                 sftp.get(
-                    "/home/reportes/tmp/actualizaciones/.env",
+                    "/sysx/basecreacion/Coppel/actualizaciones/.env",
                     env_local,
                 )
                 log.info("Archivo .env actualizado correctamente.")
