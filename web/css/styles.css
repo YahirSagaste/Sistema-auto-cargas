@@ -1,0 +1,2116 @@
+/* ══════════════════════════════════════════════
+   VARIABLES — TEMA MÉXICO (VERDE)
+   ══════════════════════════════════════════════ */
+
+:root {
+    --accent: #5f82a1;
+    --accent-h: #5A6C7C;
+    --dorado: #eebd40;
+    --dorado-h: #dcad34;
+    --verde: #2bba67;
+    --verde-h: #20cf69;
+    --rojo: #E74C3C;
+    --rojo-h: #C0392B;
+    --bg: #1C1F23;
+    --bg2: #282C32;
+    --bg3: #363C44;
+    --header: #16191D;
+    --log-bg: #121416;
+    --txt: #ECF0F4;
+    --txt2: #A8B2BC;
+    --txt-dis: #5E6A76;
+    --borde: #48505A;
+    --sidebar-w: 230px;
+}
+
+/* ══════════════════════════════════════════════
+   RESET Y BASE
+   ══════════════════════════════════════════════ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--txt);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+/* ══════════════════════════════════════════════
+   SIDEBAR GLOBAL
+   ══════════════════════════════════════════════ */
+.sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--bg2);
+    border-right: 1px solid var(--borde);
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px;
+}
+.sidebar-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    color: var(--txt);
+    text-align: center;
+    
+}
+.pais-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    background: var(--bg3);
+    border-radius: 8px;
+    padding: 8px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--borde);
+}
+.sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--txt);
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.nav-btn:hover { background: rgba(54,125,79,0.15); }
+.nav-btn.active {
+    background: var(--bg3);
+    border-left: 3px solid var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+}
+.nav-btn.disabled {
+    color: var(--txt-dis);
+    cursor: not-allowed;
+}
+.sidebar-footer {
+    margin-top: auto;
+    text-align: center;
+    padding-top: 12px;
+}
+.version { font-size: 10px; color: var(--txt-dis); }
+/* ══════════════════════════════════════════════
+   MAIN CONTENT
+   ══════════════════════════════════════════════ */
+.main-content {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.page { display: none; flex-direction: column; height: 100%; overflow: hidden; }
+.page.active { display: flex; }
+.bienvenida {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+}
+.bienvenida-icon { font-size: 64px; margin-bottom: 16px; }
+.bienvenida h1 { font-size: 20px; margin-bottom: 8px; }
+.bienvenida p { color: var(--txt2); font-size: 14px; }
+/* ══════════════════════════════════════════════
+   HEADER DE MÓDULO
+   ══════════════════════════════════════════════ */
+.module-header { background: var(--header); flex-shrink: 0; }
+.franja { height: 2px; background: var(--accent); }
+.header-content {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    gap: 10px;
+}
+.header-content h1 { font-size: 15px; white-space: nowrap; }
+.header-sub { font-size: 11px; color: var(--txt2); }
+.header-logo {
+    margin-left: auto;
+    height: 40px;            /* ← Aumentado para máxima visibilidad */
+    width: auto;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.header-logo:hover {
+    opacity: 1;              /* Brilla al 100% al pasar el cursor por la cabecera */
+}
+/* ══════════════════════════════════════════════
+   LAYOUTS DE MÓDULOS
+   ══════════════════════════════════════════════ */
+.module-body {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    padding: 8px;
+    overflow: hidden;
+}
+.module-sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--bg2);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 8px 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+.module-log {
+    flex: 1;
+    background: var(--bg2);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.module-body-vertical {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important; /* Toma el alto completo de la pantalla */
+    gap: 8px !important;
+    padding: 10px 12px !important;
+    overflow-y: hidden !important; /* Evita scroll doble en la página */
+}
+
+/* Las secciones de control (acordeones) se mantienen compactas arriba */
+.module-body-vertical > .directorio-section {
+    flex-shrink: 0 !important; /* No se estiran ni colapsan de forma extraña */
+}
+
+/* La bitácora se estira automáticamente para tomar todo el espacio restante */
+.listas-log-section {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important; /* ¡Fuerza el crecimiento automático! */
+    min-height: 180px !important; /* Alto mínimo seguro */
+    max-height: none !important; /* Quitamos la restricción de altura fija */
+    background: var(--bg2);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 8px;
+    overflow: hidden;
+}
+
+/* La caja negra del log se estira de forma líquida con su contenedor */
+.log-content.listas-log-expanded {
+    flex: 1 !important; /* Se estira verticalmente */
+    height: auto !important; /* Altura dinámica */
+    max-height: none !important; /* Sin límites fijos */
+    background: var(--log-bg);
+    margin: 0;
+    border-radius: 6px;
+    border: 1px solid var(--borde);
+    padding: 8px 10px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 11px;
+    overflow-y: auto;
+    color: var(--accent);
+}
+/* ══════════════════════════════════════════════
+   COMPONENTES COMPARTIDOS
+   ══════════════════════════════════════════════ */
+.seccion-label {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    margin: 4px 0;
+}
+.seccion-label.accent { color: var(--accent); }
+.seccion-label.dorado { color: var(--dorado); }
+.seccion-label.verde  { color: var(--verde); }
+.field-label {
+    display: block;
+    font-size: 10px;
+    color: var(--txt2);
+    padding: 0 14px;
+    margin-top: 4px;
+}
+.separador {
+    height: 1px;
+    background: var(--borde);
+    margin: 8px 14px;
+}
+.input, .select {
+    display: block;
+    width: calc(100% - 28px);
+    background: var(--bg3);
+    border: 1px solid var(--borde);
+    color: var(--txt);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: inherit;
+    outline: none;
+    margin: 2px 14px 4px;
+    transition: border-color 0.2s;
+    text-align: center !important;      /* Centra los inputs convencionales */
+    text-align-last: center !important; /* ✅ Centra el texto del select en Chrome */
+}
+/* Centrar también los textos de las opciones de la lista desplegada */
+.select option {
+    background: var(--bg2);
+    text-align: center !important;
+}
+.input:focus, .select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(54,125,79,0.2);
+}
+.select option { background: var(--bg2); }
+input[type="date"] { color: var(--txt); color-scheme: dark; }
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field,
+input[type="date"]:focus::-webkit-datetime-edit { color: var(--txt); }
+.file-picker {
+    display: flex;
+    align-items: center;
+    background: var(--bg3);
+    border-radius: 6px;
+    margin: 2px 14px 4px;
+    padding: 2px;
+    gap: 4px;
+    min-height: 30px;
+}
+.file-name {
+    flex: 1;
+    font-size: 10px;
+    color: var(--txt2);
+    padding: 0 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.btn-icon {
+    width: 28px; height: 28px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+.btn-icon.accent { background: var(--accent); color: white; }
+.btn-icon.accent:hover { background: var(--accent-h); }
+.btn-icon.dorado { background: var(--dorado); color: var(--bg); }
+.btn-icon.dorado:hover { background: var(--dorado-h); }
+/* Botones */
+.btn {
+    display: block;
+    width: calc(100% - 28px);
+    margin: 3px 14px;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn.accent  { background: var(--accent);  color: white; }
+.btn.accent:hover:not(:disabled) { background: var(--accent-h); }
+.btn.dorado  { background: var(--dorado);  color: var(--bg); }
+.btn.dorado:hover:not(:disabled) { background: var(--dorado-h); }
+.btn.verde   { background: var(--verde);   color: var(--bg); }
+.btn.verde:hover:not(:disabled) { background: var(--verde-h); }
+.btn.rojo    { background: var(--rojo);    color: white; }
+.btn.rojo:hover:not(:disabled) { background: var(--rojo-h); }
+.btn.outline {
+    background: transparent;
+    border: 1px solid var(--borde);
+    color: var(--txt);
+    width: auto;
+    margin: 0;
+    padding: 5px 12px;
+    font-weight: 500;
+}
+.btn.outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn.locked {
+    background: #2A3D30 !important;
+    color: var(--txt2) !important;
+    cursor: not-allowed;
+}
+.btn.small { width: auto; margin: 0; padding: 4px 14px; font-size: 10px; }
+.btn:disabled { opacity: 0.4; }
+.counter, .step-info {
+    font-size: 9px;
+    display: block;
+    padding: 0 14px;
+    margin-top: 2px;
+}
+.counter { color: var(--txt2); }
+.step-info { color: var(--txt2); }
+/* ══════════════════════════════════════════════
+   LOG / BITÁCORA
+   ══════════════════════════════════════════════ */
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg3);
+    margin: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+.estado { font-size: 10px; font-weight: 600; }
+.estado.verde  { color: var(--verde); }
+.estado.dorado { color: var(--dorado); }
+.estado.rojo   { color: var(--rojo); }
+.log-content {
+    flex: 1;
+    background: var(--log-bg);
+    margin: 0 8px;
+    border-radius: 6px;
+    border: 1px solid var(--borde);
+    padding: 8px 10px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 11px;
+    overflow-y: auto;
+    color: var(--accent);
+    min-height: 80px;
+}
+.log-entry { padding: 1px 0; }
+.log-entry.error   { color: #FF6B6B; }
+.log-entry.warning { color: var(--dorado); }
+.log-entry.success { color: var(--verde); }
+.log-entry.info    { color: var(--accent); }
+.log-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    flex-shrink: 0;
+}
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--bg3);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--dorado); /* Cambiado de var(--accent) a var(--dorado) */
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+/* ══════════════════════════════════════════════
+   MÓDULO EN DESARROLLO — PLACEHOLDER
+   ══════════════════════════════════════════════ */
+.modulo-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--txt2);
+    gap: 12px;
+}
+.modulo-vacio-icon { font-size: 48px; opacity: 0.5; }
+.modulo-vacio h2 { font-size: 16px; color: var(--txt); }
+.modulo-vacio p { font-size: 12px; max-width: 400px; }
+/* ══════════════════════════════════════════════
+   MODAL PERSONALIZADO
+   ══════════════════════════════════════════════ */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+}
+.modal-overlay.visible { display: flex; }
+.modal-box {
+    background: var(--bg2);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    min-width: 380px;
+    max-width: 520px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    animation: modalIn 0.2s ease;
+}
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0);     }
+}
+.modal-box-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: var(--header);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 2px solid var(--accent);
+}
+.modal-box-icon  { font-size: 18px; }
+.modal-box-title { font-size: 13px; font-weight: 700; color: var(--accent); }
+.modal-box-body {
+    padding: 18px 20px;
+    font-size: 12px;
+    color: var(--txt);
+    line-height: 1.7;
+    max-height: 320px;
+    overflow-y: auto;
+}
+.modal-box-body ul { margin: 6px 0 0 18px; padding: 0; }
+.modal-box-body ul li { margin-bottom: 3px; }
+.modal-box-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px 16px;
+    border-top: 1px solid var(--borde);
+}
+.modal-box-footer .btn { width: auto; margin: 0; padding: 7px 22px; font-size: 11px; }
+.modal-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: var(--bg3);
+    border-radius: 6px;
+    color: var(--dorado);
+    font-size: 11px;
+    width: 100%;
+    box-sizing: border-box;
+}
+/* ══════════════════════════════════════════════
+   SCROLLBAR
+   ══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--borde); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ══════════════════════════════════════════════
+   LOADER — CONSULTA DE PAGOS
+   ══════════════════════════════════════════════ */
+.pagos-loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 80%;
+    gap: 16px;
+    color: var(--accent);
+}
+
+.pagos-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(123, 138, 152, 0.15); /* un gris muy suave */
+    border-top: 4px solid var(--accent);         /* color de acento */
+    border-radius: 50%;
+    animation: pagosSpin 1s linear infinite;
+}
+
+@keyframes pagosSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ══════════════════════════════════════════════
+   ALINEACIÓN HORIZONTAL SELECTS (GENERACIÓN)
+   ══════════════════════════════════════════════ */
+.listas-selects-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important; /* Fuerza 3 columnas horizontales */
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+/* ══════════════════════════════════════════════
+   ANIMACIÓN SUAVE DESLIZANTE (ACORDEONES)
+   ══════════════════════════════════════════════ */
+.directorio-section {
+    overflow: visible !important; /* Permite que los elementos floten fuera */
+}
+
+.acordeon-contenido {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden; /* Oculta el contenido SOLO mientras se desliza */
+    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+    display: none; 
+}
+
+.acordeon-contenido.abierto {
+    display: grid;
+    max-height: 500px;
+    opacity: 1;
+    overflow: visible !important; /* ✅ Evita que el tooltip se corte */
+}
+
+.acordeon-contenido.abierto-block {
+    display: block;
+    max-height: 500px;
+    opacity: 1;
+    overflow: visible !important; /* ✅ Evita que el tooltip se corte */
+}
+
+/* ✅ NUEVO — Reduce el ancho del contenedor del select de particiones */
+#listasLimiteIndividual {
+    max-width: 150px !important;  /* Ajusta el ancho a un tamaño más compacto */
+    margin-right: auto;           /* Lo alinea elegantemente hacia la izquierda */
+}
+
+/* ══════════════════════════════════════════════
+   TOOLTIP FLOTANTE — INFORMACIÓN DE PARTICIÓN
+   ══════════════════════════════════════════════ */
+.tooltip-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+    margin-left: 6px;
+    font-size: 10px;               /* Ajusta el tamaño de la letra 'i' */
+    color: var(--accent);          /* Toma el color del tema */
+    transition: all 0.2s ease;
+}
+
+.tooltip-container:hover {
+    color: var(--dorado);          /* Cambia a dorado */
+    border-color: var(--dorado) !important; /* El borde también se pinta dorado */
+}
+
+.tooltip-text {
+    visibility: hidden;
+    width: 240px;
+    background-color: var(--bg2);
+    color: var(--txt);
+    text-align: left;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 8px 12px;
+    position: absolute;
+    z-index: 999;
+    bottom: 125%; /* Se despliega arriba del icono */
+    left: 50%;
+    transform: translateX(-85%); /* Ajuste de centrado */
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    font-size: 10px;
+    font-weight: normal;
+    line-height: 1.4;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    pointer-events: none; /* Evita que estorbe al clickear */
+}
+
+/* Pequeña flecha apuntando abajo */
+.tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 85%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--borde) transparent transparent transparent;
+}
+
+/* Efecto hover suave de aparición */
+.tooltip-container:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-85%) translateY(-4px); /* Deslizamiento sutil hacia arriba */
+}
+
+/* ══════════════════════════════════════════════
+   ALINEACIÓN Y SIMETRÍA EXACTA — ACORDEÓN 4 (FIXED)
+   ══════════════════════════════════════════════ */
+#secGeneracion {
+    display: none; /* JS controla el display */
+    padding: 8px 14px 12px 14px !important;
+}
+
+#secGeneracion.abierto,
+#secGeneracion.abierto-block {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+/* Fila de controles superiores (Flexbox fluido de 1 sola línea) */
+.generacion-row {
+    display: flex !important;
+    width: 100% !important;
+    gap: 16px !important; /* Espaciado uniforme de 16px */
+}
+
+/* Resetear estilos globales conflictivos únicamente en esta sección */
+#secGeneracion .form-group {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#secGeneracion .select,
+#secGeneracion .btn {
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+/* 📐 ANCHOS PROPORCIONALES EXACTOS */
+.select-plataforma-container {
+    width: 25% !important; /* Plataforma compacta */
+    flex-shrink: 0 !important;
+}
+
+.select-lista-container {
+    flex: 1 !important; /* Toma todo el espacio del centro (Máximo ancho automático) */
+}
+
+.select-particionar-container {
+    width: 140px !important; /* Particionar súper compacto en el extremo derecho */
+    flex-shrink: 0 !important;
+}
+
+/* Fila de botones inferiores alineada al milímetro con los selects */
+.generacion-btn-row {
+    display: flex !important;
+    width: 100% !important;
+    gap: 16px !important; /* Mismo gap de 16px para simetría vertical */
+}
+
+.generacion-btn-col {
+    flex: 1 !important; /* Distribución elástica exacta (50% cada una respetando el gap) */
+}
+
+
+
+/* ══════════════════════════════════════════════
+   ALINEACIÓN A LA IZQUIERDA PARA SELECTS GENERACIÓN
+   ══════════════════════════════════════════════ */
+/* Alinea el texto seleccionado a la izquierda únicamente para estos dos IDs */
+#listasPlataforma, 
+#listasLista {
+    text-align: left !important;
+    text-align-last: left !important; /* Fuerza la alineación en navegadores Chromium */
+}
+
+/* Alinea también las opciones desplegadas del menú hacia la izquierda */
+#listasPlataforma option, 
+#listasLista option {
+    text-align: left !important;
+}
+
+
+
+/* ══════════════════════════════════════════════
+   LAYOUT VERTICAL PARA BLOQUEO DE TELÉFONOS
+   ══════════════════════════════════════════════ */
+.bloqueo-log-section {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important; /* Estiramiento dinámico vertical */
+    min-height: 220px !important; /* Alto mínimo seguro */
+    max-height: none !important;
+    background: var(--bg2);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 8px;
+    overflow: hidden;
+}
+
+
+/* ══════════════════════════════════════════════
+   SIMETRÍA VERTICAL — MODULO BLOQUEOS (MÉXICO)
+   ══════════════════════════════════════════════ */
+.bloqueo-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 8px 14px 12px 14px !important;
+}
+
+/* Filas horizontales */
+.bloqueo-row {
+    display: flex !important;
+    width: 100% !important;
+    gap: 16px !important; /* Espacio uniforme de 16px entre columnas */
+}
+
+/* 3 Columnas por fila (33.33% cada una) */
+.bloqueo-col-3 {
+    width: 33.333% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+}
+
+/* Neutralizar estilos globales conflictivos del CSS viejo */
+.bloqueo-wrapper .form-group {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+}
+
+.bloqueo-wrapper .select,
+.bloqueo-wrapper .input,
+.bloqueo-wrapper .btn {
+    margin: 0 !important; /* Elimina el margen global de 14px que descuadraba todo */
+    width: 100% !important;
+    height: 32px !important; /* Mismo alto compacto para todo */
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+}
+
+/* Fila de botones inferiores alineados en una sola línea horizontal */
+.bloqueo-btn-row {
+    display: flex !important;
+    width: 100% !important;
+    gap: 16px !important; /* Mismo gap para simetría vertical */
+    margin-top: 4px !important;
+}
+
+.bloqueo-btn-col {
+    flex: 1 !important; /* Los 3 botones miden exactamente lo mismo */
+}
+
+    /* Estilos específicos para el Switch de esta vista */
+    .switch-auto { position: relative; display: inline-block; width: 42px; height: 22px; margin: 0; }
+    .switch-auto input { opacity: 0; width: 0; height: 0; }
+    .slider-auto { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--bg); transition: .3s; border-radius: 22px; border: 1px solid var(--borde); }
+    .slider-auto:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: var(--txt2); transition: .3s; border-radius: 50%; }
+    .switch-auto input:checked + .slider-auto { background-color: var(--verde); border-color: var(--verde); }
+    .switch-auto input:checked + .slider-auto:before { transform: translateX(20px); background-color: var(--bg); }
+
+
+/* Estilos para cuando el botón tiene el atributo 'disabled' */
+.nav-btn:disabled {
+    color: var(--txt-dis);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Evitar el efecto hover (fondo verde) si está deshabilitado */
+.nav-btn:disabled:hover {
+    background: transparent;
+}
+
+
+/* ══════════════════════════════════════════════
+   PESTAÑAS (TABS) - MÓDULO TIEMPOS
+   ══════════════════════════════════════════════ */
+.tabs-container {
+    display: flex;
+    gap: 8px;
+    margin-left: auto; /* Empuja las pestañas a la derecha */
+}
+.tab-btn {
+    background: var(--bg3);
+    border: 1px solid var(--borde);
+    color: var(--txt2);
+    border-radius: 6px;
+    padding: 4px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.tab-btn:hover {
+    border-color: var(--accent);
+    color: var(--txt);
+}
+.tab-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.file-name {
+    flex: 1;
+    font-size: 10px;
+    color: var(--txt2);
+    padding: 0 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0; /* <--- ESTA ES LA MAGIA QUE EVITA QUE SE ESTIRE */
+}
+
+/* Volver blanco el icono del reloj en los inputs de tiempo */
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* Animaciones para el indicador de Master */
+@keyframes pulsoCarga {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+.animacion-cargando {
+    animation: pulsoCarga 1s infinite;
+}
+
+.animacion-transicion {
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Cursor de prohibido para switches deshabilitados */
+.switch-auto input:disabled + .slider-auto {
+    cursor: not-allowed;
+    opacity: 0.6; /* Opcional: los hace ver un poco más opacos para resaltar que están inactivos */
+}
+
+/* ALERTA FLOTANTE (TOAST) */
+.toast-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--bg3);
+    color: var(--txt);
+    padding: 12px 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--verde);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    z-index: 10000;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(120%);
+    transition: all 0.3s ease;
+}
+.toast-notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+.toast-notification.error {
+    border-left-color: var(--rojo);
+}
+
+
+        /* Estilos para Drag & Drop en Respaldos */
+        .draggable-item {
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .draggable-item:active {
+            cursor: grabbing;
+        }
+        .draggable-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.98);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+        .draggable-item.drag-over {
+            border-top: 2px solid var(--accent) !important;
+            margin-top: 10px;
+        }
+        .drag-handle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 100%;
+            color: var(--txt-dis);
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        .drag-handle:hover {
+            color: var(--accent);
+        }
+
+/* ══════════════════════════════════════════════
+   MÓDULO CIFRAS — EFECTOS DE TABLA
+   ══════════════════════════════════════════════ */
+.tabla-cifras {
+    z-index: 1;
+}
+
+/* Transición suave para las celdas */
+.tabla-cifras td, .tabla-cifras th {
+    transition: background-color 0.1s ease;
+}
+
+/* 1. Resalte de la FILA completa al pasar el cursor */
+.tabla-cifras tbody tr.fila-cifra:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+
+/* Resalte extra para la celda exacta donde está el cursor */
+.tabla-cifras tbody td:hover {
+    color: var(--txt) !important;
+    font-weight: bold;
+}
+
+/* Animación de actualización para Server Status */
+@keyframes slideFadeIn {
+    from { opacity: 0.4; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.anim-update {
+    animation: slideFadeIn 0.3s ease-out forwards;
+}
+
+
+/* ══════════════════════════════════════════════
+   MÓDULO GENERACIÓN — STEPPER Y CONTROLES
+   ══════════════════════════════════════════════ */
+.step-circle {
+    width: 26px; 
+    height: 26px; 
+    border-radius: 50%;
+    background: var(--bg3); 
+    border: 2px solid var(--borde);
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-size: 11px; 
+    font-weight: bold; 
+    color: var(--txt2);
+    z-index: 1;
+    transition: all 0.3s;
+}
+
+.step-btn {
+    margin: 0; 
+    flex: 1; 
+    text-align: left; 
+    padding: 6px 12px; /* <--- REDUCIMOS DE 8px a 6px PARA AHORRAR ESPACIO */
+    background: var(--bg3); 
+    border: 1px solid var(--borde);
+    color: var(--txt); 
+    border-radius: 6px; 
+    font-size: 11px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: all 0.2s;
+}
+
+.step-btn:hover:not(:disabled) { 
+    border-color: var(--accent); 
+    color: var(--accent); 
+    transform: translateX(2px);
+}
+
+.step-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Scrollbar personalizado para la columna izquierda */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--borde); border-radius: 2px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+
+/* Botones Elegantes (Fondo sutil transparente) */
+.btn.elegante-verde {
+    background: rgba(43, 186, 103, 0.15);
+    border: 1px solid var(--verde);
+    color: var(--verde);
+}
+.btn.elegante-verde:hover:not(:disabled) {
+    background: rgba(43, 186, 103, 0.25);
+}
+
+.btn.elegante-dorado {
+    background: rgba(238, 189, 64, 0.15);
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
+}
+.btn.elegante-dorado:hover:not(:disabled) {
+    background: rgba(238, 189, 64, 0.25);
+}
+
+
+.sidebar-nav { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 4px; 
+    flex: 1; 
+    overflow-y: auto; 
+    padding-right: 4px; 
+}
+
+/* Scrollbar con estilo exclusivo para el menu lateral */
+.sidebar-nav::-webkit-scrollbar { 
+    width: 4px; 
+}
+.sidebar-nav::-webkit-scrollbar-track { 
+    background: transparent; 
+}
+.sidebar-nav::-webkit-scrollbar-thumb { 
+    background: var(--borde); 
+    border-radius: 2px; 
+}
+.sidebar-nav::-webkit-scrollbar-thumb:hover { 
+    background: var(--accent); 
+}
+
+
+/* ══════════════════════════════════════════════
+   PORTAL DE BIENVENIDA PREMIUM
+   ══════════════════════════════════════════════ */
+.portal-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 45%, #24292e 0%, var(--bg) 65%);
+    overflow: hidden;
+}
+
+/* Efecto de iluminación trasera suave detrás del escudo nacional (Efecto Halo) */
+.portal-glow-green {
+    position: absolute;
+    top: 45%; left: 50%;
+    transform: translate(-55%, -50%);
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(43, 186, 103, 0.08) 0%, transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.portal-glow-gold {
+    position: absolute;
+    top: 45%; left: 50%;
+    transform: translate(-45%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(238, 189, 64, 0.06) 0%, transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.portal-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 550px;
+    padding: 20px;
+    animation: portalEntrada 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes portalEntrada {
+    0% { opacity: 0; transform: translateY(15px) scale(0.99); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Enmarcado del Logo */
+.portal-logo-frame {
+    position: relative;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portal-logo {
+    width: 210px; /* Tamaño optimizado */
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Sutil reacción al pasar el cursor */
+.portal-logo-frame:hover .portal-logo {
+    transform: scale(1.02) translateY(-2px);
+}
+
+/* Sombra de profundidad en el fondo */
+.portal-logo-shadow {
+    position: absolute;
+    bottom: -12px;
+    width: 150px;
+    height: 12px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.7) 0%, transparent 70%);
+    filter: blur(6px);
+    pointer-events: none;
+}
+
+/* Bloque de Textos */
+.portal-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.portal-tagline {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--dorado);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 4px;
+}
+
+.portal-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--txt);
+    letter-spacing: -0.5px;
+    margin: 0;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.portal-subtitle {
+    font-size: 13px;
+    color: var(--txt2);
+    font-weight: 400;
+    opacity: 0.75;
+    margin: 0;
+}
+
+/* Divisor Fino y Elegante */
+.portal-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 180px;
+    margin: 22px 0;
+    opacity: 0.35;
+}
+
+.portal-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to var(--direc, right), transparent, var(--txt2));
+}
+.portal-line:first-child {
+    --direc: left;
+}
+
+.portal-dot {
+    width: 4px;
+    height: 4px;
+    background-color: var(--dorado);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--dorado);
+}
+
+/* Instrucciones de Uso */
+.portal-instruction {
+    font-size: 12px;
+    color: var(--txt-dis);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    max-width: 360px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+
+/* Contenedor del fondo 3D */
+.portal-3d-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Por detrás de los textos */
+    pointer-events: none; /* Permite ignorar clics */
+    opacity: 0.65; /* Hace que el fondo 3D sea sutil y no deslumbre */
+    color: var(--accent); /* <-- AnimeJS leerá este color para pintar los cubos automáticamente */
+}
+
+/* Forzar que el contenido del portal flote encima del 3D */
+.portal-content {
+    position: relative;
+    z-index: 10; /* Siempre al frente */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 550px;
+    padding: 20px;
+    animation: portalEntrada 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Ajuste de jerarquía de texto para "Sistema Interno" */
+.portal-tagline {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--dorado);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+/* ══════════════════════════════════════════════
+   ESTILIZACIÓN DE TEXTO PARA BITÁCORAS (SIN ALTERAR COLORES)
+   ══════════════════════════════════════════════ */
+
+/* 1. Cambiar la fuente de consola a una moderna y limpia */
+.log-content, 
+[id$="Log"], 
+#bloqueoResultados {
+    font-family: 'Segoe UI', Tahoma, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+}
+
+/* Alinear la hora y el mensaje en una sola línea horizontal */
+.log-entry {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 2px 0 !important;
+}
+
+/* 3. Color gris sutil SOLO para la hora */
+.log-time {
+    color: #7a838c !important; 
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+}
+
+/* 4. El mensaje hereda tu color original y baja de línea correctamente */
+.log-message {
+    word-break: break-word !important;
+    color: inherit; 
+    display: inline-block !important;
+}
+
+
+/* ══════════════════════════════════════════════
+   NAVIDAD 
+   ══════════════════════════════════════════════ */
+
+/* 🎄 Letrero superior MERRY CHRISTMAS */
+.letrero-navidad {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: #ffffff;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 4;
+    text-shadow:
+        0 0 8px var(--verde),
+        0 0 18px var(--verde),
+        0 0 30px var(--dorado);
+    animation: brilloNavidad 3s ease-in-out infinite alternate;
+}
+
+@keyframes brilloNavidad {
+    0% {
+        text-shadow: 0 0 8px var(--verde), 0 0 16px var(--verde), 0 0 24px var(--dorado);
+        opacity: 0.9;
+    }
+    100% {
+        text-shadow: 0 0 10px var(--rojo), 0 0 22px var(--rojo), 0 0 35px var(--dorado);
+        opacity: 1;
+    }
+}
+
+/* 🔴 Esferas colgantes desde el borde superior */
+.esfera-colgante {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: penduloSuave 5s ease-in-out infinite alternate;
+    z-index: 3;
+}
+
+.hilo-esfera {
+    width: 1.5px;
+    background: linear-gradient(to bottom, transparent, var(--dorado));
+}
+
+@keyframes penduloSuave {
+    from { transform: rotate(-4deg); }
+    to   { transform: rotate(4deg); }
+}
+
+/* Reacción cuando pasa el trineo cerca */
+.adorno-navidad {
+    display: inline-block;
+    transform-origin: top center;
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.adorno-navidad.brillando {
+    filter: drop-shadow(0 0 12px #ffd700) brightness(1.35);
+    animation: balanceoAdorno 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes balanceoAdorno {
+    from { transform: rotate(-14deg); }
+    to   { transform: rotate(14deg); }
+}
+
+/* ❄️ Copos de nieve dentro del escenario */
+.copo-nieve {
+    position: absolute;
+    top: -20px;
+    color: #ffffff;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    animation: caerNieve linear infinite;
+}
+
+@keyframes caerNieve {
+    0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(50vh) translateX(15px) rotate(180deg);
+    }
+    100% {
+        transform: translateY(105vh) translateX(-15px) rotate(360deg);
+    }
+}
+
+/* Interfaz de Cargas Automáticas */
+    #pageCargasAutomaticas {
+        background: #f3f5f8;
+        color: #17212b;
+    }
+
+    .sidebar {
+        background: #18232e;
+        border-right-color: #263745;
+    }
+
+    .sidebar-title {
+        color: #f4f7fa;
+        letter-spacing: 1.2px;
+    }
+
+    .pais-badge {
+        background: #223341;
+        border-color: #304655;
+        color: #b6c8d6;
+    }
+
+    .nav-btn {
+        color: #d3dee6;
+        font-size: 13px;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+        background: #263b4a;
+        color: #fff;
+    }
+
+    .nav-btn.active {
+        border-left-color: #4aa3a1;
+    }
+
+    .version {
+        color: #a9bac7;
+    }
+
+    .cargas-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 112px;
+        padding: 22px 32px;
+        background: #fff;
+        border-bottom: 1px solid #dfe5eb;
+    }
+
+    .cargas-eyebrow,
+    .cargas-action-step {
+        color: #557184;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+    }
+
+    .cargas-header h1 {
+        margin-top: 5px;
+        color: #17212b;
+        font-size: 25px;
+        font-weight: 650;
+    }
+
+    .cargas-subtitle {
+        margin-top: 5px;
+        color: #687987;
+        font-size: 13px;
+    }
+
+    .cargas-header-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #4c5e6b;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .cargas-header-mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 9px;
+        background: #1d3443;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .cargas-workspace {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 24px;
+        overflow: hidden;
+    }
+
+    .cargas-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        flex-shrink: 0;
+    }
+
+    .cargas-action-buttons {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: auto;
+    }
+
+    .cargas-action-buttons .cargas-button {
+        flex: 1 1 125px;
+        margin: 0;
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .cargas-action-card,
+    .cargas-files-panel,
+    .cargas-log-panel {
+        border: 1px solid #dce3e9;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(27, 45, 59, 0.04);
+    }
+
+    .cargas-action-card {
+        display: flex;
+        min-height: 154px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 15px 17px;
+    }
+
+    .cargas-action-card h2 {
+        color: #1e2b36;
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    .cargas-action-card p,
+    .cargas-panel-header p {
+        color: #71808d;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .cargas-action-primary {
+        border-color: #b9d8d6;
+        background: #f7fbfb;
+    }
+
+    .cargas-button {
+        width: auto;
+        min-height: 34px;
+        margin: auto 0 0;
+        padding: 8px 13px;
+        border-radius: 6px;
+        font-size: 11px;
+    }
+
+    .cargas-button-secondary {
+        border: 1px solid #bac8d1;
+        background: #fff;
+        color: #344957;
+    }
+
+    .cargas-button-secondary:hover:not(:disabled) {
+        border-color: #557184;
+        background: #f6f9fa;
+    }
+
+    .cargas-button-primary {
+        background: #267c7b;
+        color: #fff;
+    }
+
+    .cargas-button-primary:hover:not(:disabled) {
+        background: #1e6868;
+    }
+
+    .cargas-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.48;
+    }
+
+    .cargas-files-panel,
+    .cargas-log-panel {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .cargas-files-panel {
+        flex: 1 1 55%;
+    }
+
+    .cargas-log-panel {
+        flex: 1 1 35%;
+    }
+
+    .cargas-panel-header {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 13px 17px;
+        border-bottom: 1px solid #e6ebef;
+    }
+
+    .cargas-panel-header h2 {
+        margin-bottom: 3px;
+        color: #24323d;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    .cargas-file-filters {
+        display: grid;
+        flex-shrink: 0;
+        grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(150px, 190px)) auto;
+        gap: 8px;
+        padding: 10px 16px;
+        border-bottom: 1px solid #e6ebef;
+        background: #fbfcfd;
+    }
+
+    .cargas-filter-control {
+        width: 100%;
+        min-width: 0;
+        min-height: 34px;
+        padding: 7px 9px;
+        border: 1px solid #d7dfe5;
+        border-radius: 5px;
+        background: #fff;
+        color: #263742;
+        font-family: inherit;
+        font-size: 10px;
+    }
+
+    .cargas-filter-control:focus {
+        border-color: #5a9c9b;
+        outline: 2px solid rgba(38, 124, 123, 0.12);
+    }
+
+    .cargas-filter-clear {
+        min-height: 34px;
+        white-space: nowrap;
+    }
+
+    .cargas-source-status {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border: 1px solid #dce6e8;
+        border-radius: 20px;
+        background: #f7faf9;
+        color: #50636d;
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .cargas-status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #4a9d77;
+    }
+
+    .cargas-table-wrap {
+        min-height: 0;
+        flex: 1;
+        overflow: auto;
+    }
+
+    .cargas-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: fixed;
+    }
+
+    .cargas-table th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 10px 12px;
+        border-bottom: 1px solid #e1e7ec;
+        background: #f7f9fb;
+        color: #657581;
+        font-size: 10px;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .cargas-table td {
+        padding: 9px 12px;
+        border-bottom: 1px solid #edf0f3;
+        color: #34424d;
+        font-size: 11px;
+        vertical-align: middle;
+    }
+
+    .cargas-table tbody tr:hover {
+        background: #f7fafb !important;
+    }
+
+    .cargas-select-column {
+        width: 44px;
+        text-align: center !important;
+    }
+
+    .cargas-actions-column {
+        width: 250px;
+        text-align: center !important;
+    }
+
+    .cargas-table input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+        accent-color: #267c7b;
+        vertical-align: middle;
+    }
+
+    .cargas-file-name {
+        display: block;
+        overflow: hidden;
+        color: #243c4d;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .cargas-file-meta {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 5px;
+        color: #778591;
+        font-size: 9px;
+    }
+
+    .cargas-platform-badge,
+    .cargas-client-badge,
+    .cargas-source-badge,
+    .cargas-mapping-status {
+        display: inline-block;
+        padding: 3px 7px;
+        border-radius: 10px;
+        font-size: 9px;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+    .cargas-client-badge.is-coppel {
+        background: #e8f0fb;
+        color: #355f91;
+    }
+
+    .cargas-client-badge.is-banco {
+        background: #e9f4ed;
+        color: #347551;
+    }
+
+    .cargas-client-badge.is-other {
+        background: #eef0f2;
+        color: #657581;
+    }
+
+    .cargas-source-badge {
+        background: #f0eef9;
+        color: #65539b;
+    }
+
+    .cargas-table .cargas-platform-select {
+        min-height: 26px;
+        max-width: 128px;
+        padding: 3px 5px;
+        border: 1px solid #d7dfe5;
+        border-radius: 5px;
+        background: #fff;
+        color: #263742;
+        font-family: inherit;
+        font-size: 9px;
+    }
+
+    .cargas-mapping-status.is-mapped {
+        background: #e8f4ee;
+        color: #347551;
+    }
+
+    .cargas-mapping-status.is-pending {
+        background: #f5f0e5;
+        color: #8a6e31;
+    }
+
+    .cargas-missing-status {
+        color: #a64e4e;
+        font-size: 9px;
+        font-weight: 600;
+    }
+
+    .cargas-table .cargas-input,
+    .cargas-table .cargas-select {
+        width: 100%;
+        min-width: 0;
+        min-height: 34px;
+        margin: 0;
+        padding: 7px 9px;
+        border: 1px solid #d7dfe5;
+        border-radius: 5px;
+        background: #fff;
+        color: #263742;
+        font-family: inherit;
+        font-size: 10px;
+        text-align: left !important;
+        text-align-last: left !important;
+    }
+
+    .cargas-table .cargas-input:focus,
+    .cargas-table .cargas-select:focus {
+        border-color: #5a9c9b;
+        outline: 2px solid rgba(38, 124, 123, 0.12);
+    }
+
+    .cargas-row-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .cargas-row-actions .btn {
+        width: auto;
+        min-height: 29px;
+        margin: 0;
+        padding: 5px 8px;
+        border: 1px solid #d4dde3;
+        background: #fff;
+        color: #425563;
+        font-size: 9px;
+    }
+
+    .cargas-row-actions .btn:hover {
+        border-color: #77929f;
+        color: #1e394a;
+    }
+
+    .cargas-row-actions .cargas-append-button {
+        border-color: #b9d8d6;
+        background: #f2f9f8;
+        color: #267c7b;
+    }
+
+    .cargas-empty-row td {
+        padding: 28px 14px;
+        color: #75838e;
+        text-align: center;
+    }
+
+    .cargas-log-header {
+        min-height: 61px;
+    }
+
+    .cargas-log-expanded {
+        flex: 1 1 auto;
+        margin: 18px 24px 24px;
+    }
+
+    .cargas-log-controls {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .cargas-log-controls label {
+        color: #687987;
+        font-size: 10px;
+    }
+
+    .cargas-log-controls input[type="date"] {
+        width: 132px;
+        min-height: 31px;
+        padding: 5px 7px;
+        border: 1px solid #d7dfe5;
+        border-radius: 5px;
+        background: #fff;
+        color: #34424d;
+        font-size: 10px;
+        color-scheme: light;
+    }
+
+    .cargas-clear-button {
+        min-height: 31px;
+        font-size: 10px;
+    }
+
+    .cargas-log-content {
+        min-height: 0;
+        flex: 1;
+        padding: 10px 14px;
+        overflow: auto;
+        background: #fbfcfd;
+        color: #45535e;
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .cargas-log-content > div {
+        padding: 6px 8px;
+        border-bottom: 1px solid #edf0f3;
+    }
+
+    .cargas-log-entry {
+        border-left: 2px solid #b8c5ce;
+    }
+
+    .cargas-log-entry.success {
+        border-left-color: #4a9d77;
+    }
+
+    .cargas-log-entry.warn {
+        border-left-color: #c49a46;
+    }
+
+    .cargas-log-entry.error {
+        border-left-color: #c56a6a;
+    }
+
+    .cargas-progress-track {
+        height: 3px;
+        flex-shrink: 0;
+        background: #e8edef;
+    }
+
+    .cargas-progress-track > div {
+        width: 0;
+        height: 100%;
+        background: #398d7b;
+        transition: width 0.3s ease;
+    }
+
+    .cargas-toast-indicator {
+        width: 9px;
+        height: 9px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    @media (max-width: 1100px) {
+        .cargas-workspace {
+            padding: 14px;
+        }
+
+        .cargas-actions {
+            gap: 8px;
+        }
+
+        .cargas-action-card {
+            padding: 12px;
+        }
+
+        .cargas-table th,
+        .cargas-table td {
+            padding-right: 8px;
+            padding-left: 8px;
+        }
+    }
+
+    @media (max-width: 800px) {
+        body {
+            overflow: auto;
+        }
+
+        .sidebar {
+            width: 170px;
+            min-width: 170px;
+        }
+
+        .main-content,
+        #pageCargasAutomaticas,
+        #pageCargasBitacora {
+            min-height: 100vh;
+            overflow: visible;
+        }
+
+        .cargas-header {
+            min-height: 96px;
+            padding: 16px;
+        }
+
+        .cargas-header-brand {
+            display: none;
+        }
+
+        .cargas-workspace {
+            overflow: visible;
+        }
+
+        .cargas-actions {
+            grid-template-columns: 1fr;
+        }
+
+        .cargas-action-card {
+            min-height: 130px;
+        }
+
+        .cargas-files-panel {
+            min-height: 380px;
+        }
+
+        .cargas-log-panel {
+            min-height: 260px;
+        }
+
+        .cargas-log-expanded {
+            min-height: 400px;
+            margin: 14px;
+        }
+
+        .cargas-table {
+            min-width: 850px;
+        }
+
+        .cargas-file-filters {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 560px) {
+        body {
+            display: block;
+        }
+
+        .sidebar {
+            width: 100%;
+            min-width: 0;
+            padding: 10px 14px;
+        }
+
+        .sidebar-title,
+        .pais-badge,
+        .sidebar-footer {
+            display: none;
+        }
+
+        .sidebar-nav {
+            display: block;
+        }
+
+        .nav-btn {
+            width: 100%;
+        }
+
+        .cargas-header h1 {
+            font-size: 21px;
+        }
+
+        .cargas-workspace {
+            padding: 10px;
+        }
+
+        .cargas-panel-header,
+        .cargas-log-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .cargas-file-filters {
+            grid-template-columns: 1fr;
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+
+        .cargas-log-controls {
+            width: 100%;
+            flex-wrap: wrap;
+        }
+    }

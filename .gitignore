@@ -1,0 +1,24 @@
+# Variables de entorno (Credenciales)
+.env
+
+# Entornos virtuales de Python
+.venv/
+venv/
+env/
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos compilados y ejecutables
+*.exe
+*.old
+build/
+dist/
+*.spec
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de cargas automáticas</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/x-icon" href="icono.ico">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2 class="sidebar-title">COBRANZA BANCOPPEL/COPPEL</h2>
+        <div class="pais-badge">Operaciones</div>
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" id="navCargasAutomaticas" onclick="navegarA('cargasAutomaticas')">
+                Cargas automáticas
+            </button>
+            <button class="nav-btn" id="navCargasBitacora" onclick="navegarA('cargasBitacora')">
+                Actividad y bitácora
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="version" style="color: var(--dorado); font-weight: 600;">YS-Mexico</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div id="pageCargasAutomaticas" class="page active">
+            <header class="cargas-header">
+                <div>
+                    <p class="cargas-eyebrow">OPERACIONES / AUTOMATIZACIÓN</p>
+                    <h1>Cargas automáticas</h1>
+                    <p class="cargas-subtitle">Detecta archivos, selecciona su plataforma y asigna la campaña y el destino correspondiente.</p>
+                </div>
+                <div class="cargas-header-brand">
+                    <span class="cargas-header-mark">CC</span>
+                    <span>Coppel Cobranza</span>
+                </div>
+            </header>
+
+            <div class="cargas-workspace">
+                <section class="cargas-actions" aria-label="Acciones de carga">
+                    <article class="cargas-action-card">
+                        <div class="cargas-action-step">PASO 1</div>
+                        <div>
+                            <h2>Consultar archivos</h2>
+                            <p>Por defecto busca ZIP de hoy en la carpeta Descargas.</p>
+                        </div>
+                        <div class="cargas-action-buttons">
+                            <button class="btn cargas-button cargas-button-secondary" id="btnActualizarCargas" onclick="loadDetectedFiles()">
+                                Consultar archivos
+                            </button>
+                            <button class="btn cargas-button cargas-button-secondary cargas-manual-picker" onclick="document.getElementById('manualFilesInput').click()">
+                                Seleccionar archivos
+                            </button>
+                            <button class="btn cargas-button cargas-button-secondary cargas-manual-picker" onclick="document.getElementById('manualFolderInput').click()">
+                                Seleccionar origen
+                            </button>
+                        </div>
+                        <input id="manualFilesInput" type="file" accept=".csv,.zip" multiple hidden onchange="handleManualFileSelection(this)">
+                        <input id="manualFolderInput" type="file" accept=".csv,.zip" multiple webkitdirectory directory hidden onchange="handleManualFileSelection(this)">
+                    </article>
+
+                    <article class="cargas-action-card cargas-action-primary">
+                        <div class="cargas-action-step">PASO 2</div>
+                        <div>
+                            <h2>Procesar selección</h2>
+                            <p id="cargasSelectionHelp">Selecciona campaña y CallingList de Genesys Engage para procesar.</p>
+                        </div>
+                        <button class="btn cargas-button cargas-button-primary" id="btnEjecutarLote" onclick="processSelectedFiles()" disabled>
+                            Cargar seleccionados
+                        </button>
+                    </article>
+
+                    <article class="cargas-action-card">
+                        <div class="cargas-action-step">LOTE DIARIO</div>
+                        <div>
+                            <h2>Procesar mapeados</h2>
+                            <p>Envía los archivos de hoy que ya tienen mapeo guardado.</p>
+                        </div>
+                        <button class="btn cargas-button cargas-button-secondary" id="btnLoteDiario" onclick="cargasEjecutarLoteDiario()">
+                            Cargar mapeados de hoy
+                        </button>
+                    </article>
+                </section>
+
+                <section class="cargas-files-panel" aria-label="Archivos detectados">
+                    <div class="cargas-panel-header">
+                        <div>
+                            <h2>Archivos detectados</h2>
+                            <p>Temporalmente habilitado solo Genesys Engage. Las listas se cargan en orden secuencial.</p>
+                        </div>
+                        <div class="cargas-source-status">
+                            <span class="cargas-status-dot"></span>
+                            <span id="cargasEstado">Origen: Descargas</span>
+                        </div>
+                    </div>
+
+                    <div class="cargas-file-filters" aria-label="Filtros de archivos detectados">
+                        <input
+                            type="search"
+                            id="cargasFileSearch"
+                            class="cargas-filter-control"
+                            placeholder="Buscar archivo o base (ej. CLCN)"
+                            aria-label="Buscar archivo o base"
+                            oninput="filterDetectedFiles()"
+                        >
+                        <select id="cargasPlatformFilter" class="cargas-filter-control" aria-label="Filtrar por plataforma" onchange="filterDetectedFiles()">
+                            <option value="">Todas las plataformas disponibles</option>
+                            <option value="ENGAGE">Genesys Engage</option>
+                        </select>
+                        <select id="cargasMappingFilter" class="cargas-filter-control" aria-label="Filtrar por estado del mapeo" onchange="filterDetectedFiles()">
+                            <option value="">Todos los mapeos</option>
+                            <option value="mapped">Mapeados</option>
+                            <option value="pending">Pendientes</option>
+                        </select>
+                        <button class="btn cargas-filter-clear" type="button" onclick="clearDetectedFileFilters()">Limpiar filtros</button>
+                    </div>
+
+                    <div class="cargas-table-wrap custom-scrollbar">
+                        <table class="tabla-custom cargas-table">
+                            <thead>
+                                <tr>
+                                    <th class="cargas-select-column">
+                                        <input type="checkbox" id="selectAllCargas" onchange="toggleSelectAllCargas(this)" aria-label="Seleccionar todos los archivos">
+                                    </th>
+                                    <th>Archivo y plataforma</th>
+                                    <th>Campaña</th>
+                                    <th>Lista / destino</th>
+                                    <th class="cargas-actions-column">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staging-table-body">
+                                <tr class="cargas-empty-row">
+                                    <td colspan="5">Consultando archivos disponibles...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <div id="pageCargasBitacora" class="page">
+            <header class="cargas-header">
+                <div>
+                    <p class="cargas-eyebrow">OPERACIONES / HISTORIAL</p>
+                    <h1>Actividad y bitácora</h1>
+                    <p class="cargas-subtitle">Consulta los eventos del día o filtra por fecha.</p>
+                </div>
+                <div class="cargas-header-brand">
+                    <span class="cargas-header-mark">CC</span>
+                    <span>Coppel Cobranza</span>
+                </div>
+            </header>
+
+            <section class="cargas-log-panel cargas-log-expanded" aria-label="Bitácora de cargas">
+                <div class="cargas-panel-header cargas-log-header">
+                    <div>
+                        <h2>Registro de actividad</h2>
+                        <p>Filtra los eventos por fecha o limpia la vista actual.</p>
+                    </div>
+                    <div class="cargas-log-controls">
+                        <label for="cargasLogFecha">Fecha</label>
+                        <input type="date" id="cargasLogFecha" onchange="consultarLogsPorFecha()">
+                        <button class="btn outline cargas-clear-button" onclick="cargasLimpiarLog()">Limpiar vista</button>
+                    </div>
+                </div>
+                <div id="cargasLog" class="cargas-log-content custom-scrollbar" aria-live="polite"></div>
+                <div class="cargas-progress-track" role="progressbar" aria-label="Progreso de carga">
+                    <div id="cargasProgress"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/eel.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/cargas_automaticas.js"></script>
+</body>
+</html>
