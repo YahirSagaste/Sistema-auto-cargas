@@ -2,6 +2,7 @@ let isLoadingFiles = false;
 let isProcessingCargas = false;
 let isPreparingManualFiles = false;
 let manualFiles = [];
+let cargasHistoryLogs = [];
 window.apiCatalogs = {};
 
 function stripUiEmoji(value) {
@@ -148,6 +149,108 @@ function logToCargasConsole(message, type = 'info') {
 function cargasLimpiarLog() {
     const logDiv = document.getElementById('cargasLog');
     if (logDiv) logDiv.innerHTML = '';
+}
+
+function getCargasLogStatus(log) {
+  const type = String(log.tipo_log || '').toLocaleLowerCase();
+  const message = String(log.mensaje || '').toLocaleLowerCase();
+  if (type === 'error' || Number(log.registros_error || 0) > 0) return 'error';
+  if (
+    type === 'warn' ||
+    type === 'warning' ||
+    message.includes('eliminad') ||
+    message.includes('borrad') ||
+    message.includes('alerta')
+  ) return 'warn';
+  return 'success';
+}
+
+function getCargasLogPlatform(log) {
+  const rawPlatform = String(log.plataforma || 'SISTEMA').trim().toLocaleUpperCase();
+  if (rawPlatform.includes('GO') && rawPlatform.includes('CONTACT')) return 'GOCONTACT';
+  if (rawPlatform.includes('CLOUD')) return 'GENESYS CLOUD';
+  if (rawPlatform.includes('ENGAGE')) return 'ENGAGE';
+  return 'SISTEMA';
+}
+
+function filterCargasHistory() {
+  const search = document.getElementById('cargasLogSearch');
+  const statusFilter = document.getElementById('cargasLogStatusFilter');
+  const platformFilter = document.getElementById('cargasLogPlatformFilter');
+  const query = search ? search.value.trim().toLocaleLowerCase() : '';
+  const status = statusFilter ? statusFilter.value : '';
+  const platform = platformFilter ? platformFilter.value : '';
+  const filteredLogs = cargasHistoryLogs.filter(log => {
+    const searchable = [
+      log.nombre_archivo,
+      log.campana,
+      log.calling_list,
+      log.mensaje,
+      log.plataforma,
+    ].join(' ').toLocaleLowerCase();
+    return (!query || searchable.includes(query)) &&
+      (!status || getCargasLogStatus(log) === status) &&
+      (!platform || getCargasLogPlatform(log) === platform);
+  });
+
+  const count = { success: 0, warn: 0, error: 0 };
+  filteredLogs.forEach(log => count[getCargasLogStatus(log)]++);
+  const summaryValues = {
+    cargasLogCount: filteredLogs.length,
+    cargasLogSuccessCount: count.success,
+    cargasLogWarningCount: count.warn,
+    cargasLogErrorCount: count.error,
+  };
+  Object.keys(summaryValues).forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = String(summaryValues[id]);
+  });
+
+  const tbody = document.getElementById('cargasHistoryTableBody');
+  if (!tbody) return;
+  if (filteredLogs.length === 0) {
+    const hasLogs = cargasHistoryLogs.length > 0;
+    tbody.innerHTML = `<tr class="cargas-history-empty"><td colspan="7">${
+      hasLogs
+        ? 'No hay registros que coincidan con los filtros.'
+        : 'No hay eventos registrados para esta fecha.'
+    }</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filteredLogs.map(log => {
+    const result = getCargasLogStatus(log);
+    const statusLabels = { success: 'Correcto', warn: 'Aviso', error: 'Error' };
+    const platform = getCargasLogPlatform(log);
+    const total = Number(log.registros_totales || 0);
+    const processed = Number(log.registros_procesados || 0);
+    const errors = Number(log.registros_error || 0);
+    const campaign = log.campana || 'N/A';
+    const callingList = log.calling_list || 'N/A';
+    const message = log.mensaje || 'Sin mensaje adicional.';
+    return `
+      <tr class="cargas-history-row is-${result}">
+        <td class="cargas-history-time">${escapeHtml(obtenerHoraLog(log))}</td>
+        <td><span class="cargas-history-status is-${result}">${statusLabels[result]}</span></td>
+        <td class="cargas-history-file" title="${escapeHtml(log.nombre_archivo || 'N/A')}">${escapeHtml(log.nombre_archivo || 'N/A')}</td>
+        <td><span class="cargas-history-platform is-${platform.toLocaleLowerCase().replace(/\s+/g, '-')}">${escapeHtml(platform)}</span></td>
+        <td class="cargas-history-counts">
+          <strong>${processed}</strong><span> / ${total}</span>
+          ${errors ? `<small>${errors} error(es)</small>` : ''}
+        </td>
+        <td>${escapeHtml(log.tiempo_ejecucion || 'N/A')}</td>
+        <td>
+          <details class="cargas-history-details">
+            <summary>Ver detalle</summary>
+            <div class="cargas-history-detail-content">
+              <span><b>Campaña:</b> ${escapeHtml(campaign)}</span>
+              <span><b>CallingList:</b> ${escapeHtml(callingList)}</span>
+              <p>${escapeHtml(message)}</p>
+            </div>
+          </details>
+        </td>
+      </tr>`;
+  }).join('');
 }
 
 function getNormalizedPlatform(rawPlatform) {
@@ -1257,65 +1360,33 @@ async function consultarLogsPorFecha() {
   if (!inputFecha || !inputFecha.value) return;
 
   const fechaSeleccionada = inputFecha.value;
-  cargasLimpiarLog();
-  logToCargasConsole(`Consultando bitácora del ${fechaSeleccionada}...`, "info");
+  const tbody = document.getElementById('cargasHistoryTableBody');
+  if (tbody) {
+    tbody.innerHTML = '<tr class="cargas-history-empty"><td colspan="7">Consultando historial...</td></tr>';
+  }
+  logToCargasConsole(`Consultando historial de PostgreSQL del ${fechaSeleccionada}...`, "info");
 
   try {
     const logs = await eel.cargas_get_db_logs(fechaSeleccionada)();
-
-    if (!logs || logs.length === 0) {
-      logToCargasConsole(`No hay cargas registradas el ${fechaSeleccionada}.`, "warn");
-      return;
-    }
-
-    logToCargasConsole(`Registros de bitácora encontrados: ${logs.length}.`, "success");
-
-    logs.forEach(log => {
-      // 1. Extraer la hora
-      const hora = obtenerHoraLog(log);
-      
-      // 2. Lógica de Colores
-      let statusColor = '#4ade80'; // Verde por defecto (éxitos / cargas normales)
-      
-      const tipoLower = (log.tipo_log || '').toLowerCase();
-      const msgLower = (log.mensaje || '').toLowerCase();
-
-      // Condición A: Errores (Rojo)
-      // Si el tipo es error, si hubo registros con error, o si el mensaje dice "error/falló"
-      if (tipoLower === 'error' || log.registros_error > 0 ) {
-        statusColor = '#f87171'; // Rojo
-      } 
-      // Condición B: Mapeos Eliminados / Alertas (Amarillo Informático)
-      // Si el tipo es warn, o si el mensaje contiene palabras de eliminación
-      else if (tipoLower === 'warn' || tipoLower === 'warning' || msgLower.includes('eliminad') || msgLower.includes('borrad')) {
-        statusColor = '#facc15'; // Amarillo
-      }
-
-      const plataforma = log.plataforma || 'SISTEMA';
-      
-      // 3. Renderizar la fila
-      const logLine = `
-        <div style="margin-bottom: 6px; padding: 4px 8px; border-left: 3px solid ${statusColor}; background: rgba(255,255,255,0.02); font-family: monospace;">
-          <span style="color: #94a3b8;">[${hora}]</span> 
-          <span style="color: #60a5fa; font-weight: bold;">[${escapeHtml(plataforma)}]</span>
-          <span style="color: #facc15;">${escapeHtml(log.nombre_archivo || 'N/A')}</span>
-          | <span>Campaña: <b>${escapeHtml(log.campana || 'N/A')}</b></span> | <span>Lista: <b>${escapeHtml(log.calling_list || 'N/A')}</b></span>
-          <br>
-          <span style="color: #94a3b8; margin-left: 10px;">Total: <b>${escapeHtml(log.registros_totales || 0)}</b> | Procesados: <b style="color:#4ade80;">${escapeHtml(log.registros_procesados || 0)}</b> | Errores: <b style="color:#f87171;">${escapeHtml(log.registros_error || 0)}</b> | Duración: <b>${escapeHtml(log.tiempo_ejecucion || 'N/A')}</b></span>
-          <br>
-          <span style="color: ${statusColor}; margin-left: 10px;">${escapeHtml(log.mensaje || '')}</span>
-        </div>
-      `;
-
-      const logDiv = document.getElementById('cargasLog');
-      if (logDiv) {
-        logDiv.innerHTML += logLine;
-        logDiv.scrollTop = logDiv.scrollHeight; // Auto-scroll
-      }
-    });
-
+    cargasHistoryLogs = Array.isArray(logs)
+      ? [...logs].sort((a, b) => String(b.fecha_hora || '').localeCompare(String(a.fecha_hora || '')))
+      : [];
+    filterCargasHistory();
+    logToCargasConsole(
+      `Historial del ${fechaSeleccionada}: ${cargasHistoryLogs.length} evento(s).`,
+      cargasHistoryLogs.length ? 'success' : 'warn'
+    );
   } catch (error) {
     console.error("Error al obtener logs:", error);
+    cargasHistoryLogs = [];
+    const countIds = ['cargasLogCount', 'cargasLogSuccessCount', 'cargasLogWarningCount', 'cargasLogErrorCount'];
+    countIds.forEach(id => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = '0';
+    });
+    if (tbody) {
+      tbody.innerHTML = '<tr class="cargas-history-empty is-error"><td colspan="7">No se pudo consultar la bitácora. Revisa la conexión con PostgreSQL.</td></tr>';
+    }
     logToCargasConsole(`Error de comunicación con la base de datos: ${error}`, "error");
   }
 }

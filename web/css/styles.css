@@ -1908,13 +1908,30 @@ input[type="time"]::-webkit-calendar-picker-indicator {
         text-align: center;
     }
 
-    .cargas-log-header {
-        min-height: 61px;
+    .cargas-log-workspace {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 24px 20px;
+        overflow: hidden;
     }
 
-    .cargas-log-expanded {
+    .cargas-log-workspace .cargas-log-panel {
+        margin: 0;
+    }
+
+    .cargas-live-panel {
+        flex: 0 0 190px;
+    }
+
+    .cargas-history-panel {
         flex: 1 1 auto;
-        margin: 18px 24px 24px;
+    }
+
+    .cargas-log-header {
+        min-height: 61px;
     }
 
     .cargas-log-controls {
@@ -1944,6 +1961,218 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     .cargas-clear-button {
         min-height: 31px;
         font-size: 10px;
+    }
+
+    .cargas-log-panel .btn.outline {
+        border-color: #bac8d1;
+        background: #fff;
+        color: #344957;
+    }
+
+    .cargas-log-panel .btn.outline:hover {
+        border-color: #557184;
+        background: #f6f9fa;
+        color: #243c4d;
+    }
+
+    .cargas-log-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+        flex-shrink: 0;
+        padding: 10px 14px 0;
+    }
+
+    .cargas-log-stat {
+        display: flex;
+        min-height: 56px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 12px;
+        border: 1px solid #e0e7eb;
+        border-radius: 8px;
+        background: #f8fafb;
+    }
+
+    .cargas-log-stat span {
+        color: #647481;
+        font-size: 10px;
+    }
+
+    .cargas-log-stat strong {
+        color: #263b48;
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .cargas-log-stat.is-success strong {
+        color: #287c58;
+    }
+
+    .cargas-log-stat.is-warning strong {
+        color: #a77922;
+    }
+
+    .cargas-log-stat.is-error strong {
+        color: #b94f4f;
+    }
+
+    .cargas-log-filters {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) repeat(2, minmax(155px, 220px));
+        gap: 8px;
+        flex-shrink: 0;
+        padding: 10px 14px;
+    }
+
+    .cargas-log-filters input,
+    .cargas-log-filters select {
+        width: 100%;
+        min-height: 34px;
+        padding: 7px 9px;
+        border: 1px solid #d7dfe5;
+        border-radius: 6px;
+        background: #fff;
+        color: #34424d;
+        font: inherit;
+        font-size: 10px;
+    }
+
+    .cargas-history-table-wrap {
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow: auto;
+        border-top: 1px solid #e6ebef;
+    }
+
+    .cargas-history-table {
+        width: 100%;
+        min-width: 760px;
+        border-collapse: separate;
+        border-spacing: 0;
+        color: #344551;
+        font-size: 10px;
+    }
+
+    .cargas-history-table th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 10px 11px;
+        border-bottom: 1px solid #dce4e9;
+        background: #f5f8fa;
+        color: #5b6d79;
+        font-size: 9px;
+        font-weight: 700;
+        text-align: left;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+    }
+
+    .cargas-history-table td {
+        padding: 9px 11px;
+        border-bottom: 1px solid #edf1f3;
+        vertical-align: top;
+    }
+
+    .cargas-history-row:hover {
+        background: #f8fbfc;
+    }
+
+    .cargas-history-time,
+    .cargas-history-counts,
+    .cargas-history-platform {
+        white-space: nowrap;
+    }
+
+    .cargas-history-file {
+        max-width: 250px;
+        overflow-wrap: anywhere;
+        color: #2f5266;
+        font-weight: 650;
+    }
+
+    .cargas-history-status,
+    .cargas-history-platform {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 7px;
+        border-radius: 999px;
+        background: #eef1f3;
+        color: #596a75;
+        font-size: 9px;
+        font-weight: 700;
+    }
+
+    .cargas-history-status.is-success,
+    .cargas-history-platform.is-engage {
+        background: #e7f4ed;
+        color: #287c58;
+    }
+
+    .cargas-history-status.is-warn {
+        background: #fbf3df;
+        color: #936a1f;
+    }
+
+    .cargas-history-status.is-error {
+        background: #faeaea;
+        color: #a94343;
+    }
+
+    .cargas-history-platform.is-gocontact {
+        background: #e8f0fb;
+        color: #355f91;
+    }
+
+    .cargas-history-platform.is-genesys-cloud {
+        background: #e8f0fb;
+        color: #355f91;
+    }
+
+    .cargas-history-counts strong {
+        color: #287c58;
+    }
+
+    .cargas-history-counts small {
+        display: block;
+        margin-top: 3px;
+        color: #a94343;
+    }
+
+    .cargas-history-details summary {
+        color: #267c7b;
+        cursor: pointer;
+        font-size: 10px;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+    .cargas-history-detail-content {
+        display: grid;
+        min-width: 230px;
+        gap: 5px;
+        padding: 8px 0 2px;
+        color: #566873;
+        line-height: 1.45;
+        white-space: normal;
+    }
+
+    .cargas-history-detail-content p {
+        max-width: 420px;
+        margin: 2px 0 0;
+        overflow-wrap: anywhere;
+    }
+
+    .cargas-history-empty td {
+        padding: 26px 12px;
+        color: #75838e;
+        text-align: center;
+    }
+
+    .cargas-history-empty.is-error td {
+        color: #a94343;
     }
 
     .cargas-log-content {
@@ -2066,9 +2295,23 @@ input[type="time"]::-webkit-calendar-picker-indicator {
             min-height: 260px;
         }
 
-        .cargas-log-expanded {
-            min-height: 400px;
-            margin: 14px;
+        .cargas-log-workspace {
+            min-height: 1100px;
+            overflow: visible;
+            padding: 10px 14px 16px;
+        }
+
+        .cargas-live-panel {
+            min-height: 210px;
+            flex-basis: 210px;
+        }
+
+        .cargas-history-panel {
+            min-height: 790px;
+        }
+
+        .cargas-log-filters {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .cargas-table {
@@ -2128,5 +2371,21 @@ input[type="time"]::-webkit-calendar-picker-indicator {
         .cargas-log-controls {
             width: 100%;
             flex-wrap: wrap;
+        }
+
+        .cargas-log-summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+
+        .cargas-log-filters {
+            grid-template-columns: 1fr;
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+
+        .cargas-history-panel {
+            min-height: 900px;
         }
     }

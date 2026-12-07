@@ -49,7 +49,11 @@ Aplicación enfocada exclusivamente en **Cargas Automáticas** para **Genesys En
 * **Búsqueda y filtro:** La tabla permite buscar por nombre o base (por ejemplo, `CLCN`), filtrar por estado del mapeo y el estado de la carga.
 * **Orden y ejecución:** Los archivos se muestran en **orden alfanumérico natural**. Tanto las cargas manuales como las diarias se ejecutan **en secuencia (sin paralelismo)**.
 * **Errores de mapeo / base de datos:** Si no es posible guardar un mapeo, la bitácora de la interfaz muestra el error detallado devuelto por **PostgreSQL**.
-
+* **Pestaña Actividad y bitácora:**
+  * Separa la **actividad en vivo** y el **historial de PostgreSQL** en áreas distintas.
+  * El historial incluye contadores de eventos **correctos**, **avisos** y **errores**, filtros por **texto**, **resultado** y **plataforma**, y una tabla ordenada por **hora** con **detalles expandibles**.
+  * Validado en navegador con registros simulados en filtros, contadores, escape de mensajes y diseño **móvil** y **escritorio**.
+* **Errores de mapeo / base de datos:** Si no es posible guardar un mapeo, la bitácora de la interfaz muestra el error detallado devuelto por **PostgreSQL**.
 ---
 
 ## Compilación para distribución

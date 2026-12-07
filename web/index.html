@@ -152,7 +152,7 @@
                 <div>
                     <p class="cargas-eyebrow">OPERACIONES / HISTORIAL</p>
                     <h1>Actividad y bitácora</h1>
-                    <p class="cargas-subtitle">Consulta los eventos del día o filtra por fecha.</p>
+                    <p class="cargas-subtitle">Supervisa la actividad en vivo y consulta el historial con filtros.</p>
                 </div>
                 <div class="cargas-header-brand">
                     <span class="cargas-header-mark">CC</span>
@@ -160,23 +160,98 @@
                 </div>
             </header>
 
-            <section class="cargas-log-panel cargas-log-expanded" aria-label="Bitácora de cargas">
-                <div class="cargas-panel-header cargas-log-header">
-                    <div>
-                        <h2>Registro de actividad</h2>
-                        <p>Filtra los eventos por fecha o limpia la vista actual.</p>
+            <div class="cargas-log-workspace">
+                <section class="cargas-log-panel cargas-live-panel" aria-label="Actividad en vivo">
+                    <div class="cargas-panel-header cargas-log-header">
+                        <div>
+                            <h2>Actividad en vivo</h2>
+                            <p>Mensajes del proceso actual. Se muestran aparte del historial guardado.</p>
+                        </div>
+                        <button class="btn outline cargas-clear-button" type="button" onclick="cargasLimpiarLog()">Limpiar actividad</button>
                     </div>
-                    <div class="cargas-log-controls">
-                        <label for="cargasLogFecha">Fecha</label>
-                        <input type="date" id="cargasLogFecha" onchange="consultarLogsPorFecha()">
-                        <button class="btn outline cargas-clear-button" onclick="cargasLimpiarLog()">Limpiar vista</button>
+                    <div id="cargasLog" class="cargas-log-content custom-scrollbar" aria-live="polite"></div>
+                    <div class="cargas-progress-track" role="progressbar" aria-label="Progreso de carga">
+                        <div id="cargasProgress"></div>
                     </div>
-                </div>
-                <div id="cargasLog" class="cargas-log-content custom-scrollbar" aria-live="polite"></div>
-                <div class="cargas-progress-track" role="progressbar" aria-label="Progreso de carga">
-                    <div id="cargasProgress"></div>
-                </div>
-            </section>
+                </section>
+
+                <section class="cargas-log-panel cargas-history-panel" aria-label="Historial de cargas">
+                    <div class="cargas-panel-header cargas-log-header">
+                        <div>
+                            <h2>Historial de cargas</h2>
+                            <p>Registros de PostgreSQL para la fecha seleccionada.</p>
+                        </div>
+                        <div class="cargas-log-controls">
+                            <label for="cargasLogFecha">Fecha</label>
+                            <input type="date" id="cargasLogFecha" onchange="consultarLogsPorFecha()">
+                            <button class="btn outline cargas-clear-button" type="button" onclick="consultarLogsPorFecha()">Actualizar</button>
+                        </div>
+                    </div>
+
+                    <div class="cargas-log-summary" aria-label="Resumen de registros visibles">
+                        <article class="cargas-log-stat">
+                            <span>Eventos visibles</span>
+                            <strong id="cargasLogCount">0</strong>
+                        </article>
+                        <article class="cargas-log-stat is-success">
+                            <span>Correctos</span>
+                            <strong id="cargasLogSuccessCount">0</strong>
+                        </article>
+                        <article class="cargas-log-stat is-warning">
+                            <span>Avisos</span>
+                            <strong id="cargasLogWarningCount">0</strong>
+                        </article>
+                        <article class="cargas-log-stat is-error">
+                            <span>Con error</span>
+                            <strong id="cargasLogErrorCount">0</strong>
+                        </article>
+                    </div>
+
+                    <div class="cargas-log-filters" aria-label="Filtros del historial">
+                        <input
+                            type="search"
+                            id="cargasLogSearch"
+                            placeholder="Buscar archivo, campaña o mensaje"
+                            aria-label="Buscar en el historial"
+                            oninput="filterCargasHistory()"
+                        >
+                        <select id="cargasLogStatusFilter" aria-label="Filtrar por resultado" onchange="filterCargasHistory()">
+                            <option value="">Todos los resultados</option>
+                            <option value="success">Correctos</option>
+                            <option value="warn">Avisos</option>
+                            <option value="error">Con error</option>
+                        </select>
+                        <select id="cargasLogPlatformFilter" aria-label="Filtrar por plataforma" onchange="filterCargasHistory()">
+                            <option value="">Todas las plataformas</option>
+                            <option value="ENGAGE">Genesys Engage</option>
+                            <option value="GOCONTACT">GoContact</option>
+                            <option value="GENESYS CLOUD">Genesys Cloud</option>
+                            <option value="SISTEMA">Sistema</option>
+                        </select>
+                    </div>
+
+                    <div class="cargas-history-table-wrap custom-scrollbar">
+                        <table class="cargas-history-table">
+                            <thead>
+                                <tr>
+                                    <th>Hora</th>
+                                    <th>Resultado</th>
+                                    <th>Archivo</th>
+                                    <th>Plataforma</th>
+                                    <th>Registros</th>
+                                    <th>Duración</th>
+                                    <th>Detalle</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cargasHistoryTableBody">
+                                <tr class="cargas-history-empty">
+                                    <td colspan="7">Selecciona una fecha para consultar el historial.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
         </div>
     </main>
 
