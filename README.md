@@ -9,9 +9,10 @@ Aplicación enfocada exclusivamente en **Cargas Automáticas** para **Genesys En
 * **Módulo activo:** **Cargas Automáticas** (detección/selección de archivos, administración de mapeos campaña/lista, ejecución de cargas a Genesys Engage y bitácora en pestaña independiente).
 * **Acción incremental:** Cada archivo cuenta con una opción para cargar **sin borrar registros previos**.
 * **Punto de entrada (`main.py`):** Importa únicamente el módulo de Cargas Automáticas junto con los servicios compartidos de inicio.
+* Verificación de versiones y actualización remota (deshabilitadas durante el uso local).
 * **Funciones deshabilitadas temporalmente:**
   * Integraciones de **GoContact** y **Genesys Cloud**.
-  * Verificación de versiones y actualización remota (deshabilitadas durante el uso local).
+  
 
 ---
 
