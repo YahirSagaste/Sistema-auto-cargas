@@ -12,7 +12,11 @@ from .integrations.engage_api import (
     fetch_full_catalog_from_api,
     fetch_calling_lists_by_campaign
 )
-from .service.logger_service import insert_cargas_log, get_cargas_logs
+from .service.logger_service import (
+    insert_cargas_log,
+    get_cargas_logs,
+    get_uploaded_file_statuses,
+)
 
 _cargas_upload_lock = Lock()
 
@@ -40,6 +44,18 @@ def cargas_get_db_logs(fecha: str = None):
     except Exception as e:
         print(f"❌ [EEL LOGS] Error al obtener logs: {e}")
         return []
+
+@eel.expose
+def cargas_get_uploaded_file_statuses(file_names):
+    """Consulta en la bitácora cuáles de los archivos indicados ya se cargaron."""
+    try:
+        return {
+            "success": True,
+            "statuses": get_uploaded_file_statuses(file_names),
+        }
+    except Exception as error:
+        print(f"❌ [EEL LOGS] Error al consultar estado de cargas: {error}")
+        return {"success": False, "error": str(error), "statuses": {}}
 
 @eel.expose
 def cargas_get_detected_files_summary():

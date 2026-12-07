@@ -68,9 +68,11 @@ function filterDetectedFiles() {
   const search = document.getElementById('cargasFileSearch');
   const platformFilter = document.getElementById('cargasPlatformFilter');
   const mappingFilter = document.getElementById('cargasMappingFilter');
+  const uploadStatusFilter = document.getElementById('cargasUploadStatusFilter');
   const query = search ? search.value.trim().toLocaleLowerCase() : '';
   const selectedPlatform = platformFilter ? platformFilter.value : '';
   const selectedMapping = mappingFilter ? mappingFilter.value : '';
+  const selectedUploadStatus = uploadStatusFilter ? uploadStatusFilter.value : '';
   const tbody = document.getElementById('staging-table-body');
   if (!tbody) return;
 
@@ -82,11 +84,13 @@ function filterDetectedFiles() {
     const platform = getNormalizedPlatform(getRowPlatform(index));
     const status = row.querySelector('.cargas-mapping-status');
     const mapped = Boolean(status && status.classList.contains('is-mapped'));
+    const uploadStatus = row.dataset.uploadStatus || 'unknown';
     const searchable = filename.toLocaleLowerCase();
     const matchesSearch = !query || searchable.includes(query);
     const matchesPlatform = !selectedPlatform || platform === selectedPlatform;
     const matchesMapping = !selectedMapping || (selectedMapping === 'mapped' ? mapped : !mapped);
-    const visible = matchesSearch && matchesPlatform && matchesMapping;
+    const matchesUploadStatus = !selectedUploadStatus || uploadStatus === selectedUploadStatus;
+    const visible = matchesSearch && matchesPlatform && matchesMapping && matchesUploadStatus;
 
     row.style.display = visible ? '' : 'none';
     if (visible) visibleRows++;
@@ -107,9 +111,26 @@ function clearDetectedFileFilters() {
   const search = document.getElementById('cargasFileSearch');
   const platform = document.getElementById('cargasPlatformFilter');
   const mapping = document.getElementById('cargasMappingFilter');
+  const uploadStatus = document.getElementById('cargasUploadStatusFilter');
   if (search) search.value = '';
   if (platform) platform.value = '';
   if (mapping) mapping.value = '';
+  if (uploadStatus) uploadStatus.value = '';
+  filterDetectedFiles();
+}
+
+function setDetectedFileUploadStatus(fileName, uploaded) {
+  const fileKey = String(fileName || '').toLocaleLowerCase();
+  const rows = document.querySelectorAll('#staging-table-body .cargas-file-row');
+  rows.forEach(row => {
+    if (String(row.dataset.filename || '').toLocaleLowerCase() !== fileKey) return;
+    row.dataset.uploadStatus = uploaded ? 'loaded' : 'unloaded';
+    const badge = row.querySelector('.cargas-upload-status');
+    if (badge) {
+      badge.className = `cargas-upload-status ${uploaded ? 'is-loaded' : 'is-unloaded'}`;
+      badge.textContent = uploaded ? 'Cargado' : 'Sin Cargar';
+    }
+  });
   filterDetectedFiles();
 }
 
@@ -318,6 +339,25 @@ async function loadDetectedFiles() {
       { numeric: true, sensitivity: 'base' }
     ));
 
+    let uploadStatuses = {};
+    let uploadStatusLookupSucceeded = false;
+    try {
+      const statusResult = await eel.cargas_get_uploaded_file_statuses(
+        files.map(item => item.file_name)
+      )();
+      if (statusResult && statusResult.success && statusResult.statuses) {
+        uploadStatuses = statusResult.statuses;
+        uploadStatusLookupSucceeded = true;
+      } else {
+        logToCargasConsole(
+          `No se pudo consultar la bitácora para el estado de carga: ${statusResult && statusResult.error ? statusResult.error : 'error desconocido'}.`,
+          "error"
+        );
+      }
+    } catch (error) {
+      logToCargasConsole(`No se pudo consultar la bitácora para el estado de carga: ${error}.`, "error");
+    }
+
     let rawENGAGE = {};
     try {
       rawENGAGE = await eel.cargas_get_api_full_catalog('MEX', 'ENGAGE')();
@@ -390,6 +430,18 @@ async function loadDetectedFiles() {
       const mappingBadge = isMapped
         ? '<span class="cargas-mapping-status is-mapped">Mapeo listo</span>'
         : '<span class="cargas-mapping-status is-pending">Pendiente</span>';
+      const uploadStatusValue = Object.prototype.hasOwnProperty.call(
+        uploadStatuses,
+        String(item.file_name || '').toLocaleLowerCase()
+      )
+        ? (uploadStatuses[String(item.file_name || '').toLocaleLowerCase()] ? 'loaded' : 'unloaded')
+        : (uploadStatusLookupSucceeded ? 'unloaded' : 'unknown');
+      tr.dataset.uploadStatus = uploadStatusValue;
+      const uploadStatusBadge = uploadStatusValue === 'loaded'
+        ? '<span class="cargas-upload-status is-loaded">Cargado</span>'
+        : uploadStatusValue === 'unloaded'
+          ? '<span class="cargas-upload-status is-unloaded">Sin Cargar</span>'
+          : '<span class="cargas-upload-status is-unknown">Estado no disponible</span>';
       const missingBadge = isMissingToday
         ? '<span class="cargas-missing-status">No generado hoy</span>'
         : '';
@@ -411,7 +463,7 @@ async function loadDetectedFiles() {
             </select>
             <span class="cargas-client-badge ${clientClass}">${escapeHtml(client)}</span>
             ${manualBadge}
-            <span>${escapeHtml(item.country || 'MEX')}</span>${mappingBadge}${missingBadge}
+            <span>${escapeHtml(item.country || 'MEX')}</span>${mappingBadge}${uploadStatusBadge}${missingBadge}
           </div>
         </td>
         <td>${campaignInputHtml}</td>
@@ -1019,6 +1071,7 @@ async function processSelectedFiles(eliminarOverride = null, singleFileIndex = n
 
         if (res && res.response && res.response.success) {
           exitoCount++;
+          setDetectedFileUploadStatus(item.file_name, true);
           const regTerminados = res.response.terminados || res.response.total || 0;
           const regErrores = res.response.error || 0;
           totalProcesados += regTerminados;
@@ -1115,6 +1168,7 @@ async function cargasEjecutarLoteDiario() {
 
         if (res && res.response && res.response.success) {
           exitoCount++;
+          setDetectedFileUploadStatus(item.file_name, true);
           const regTerminados = res.response.terminados || res.response.total || 0;
           const regErrores = res.response.error || 0;
           totalProcesados += regTerminados;

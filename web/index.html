@@ -114,6 +114,11 @@
                             <option value="mapped">Mapeados</option>
                             <option value="pending">Pendientes</option>
                         </select>
+                        <select id="cargasUploadStatusFilter" class="cargas-filter-control" aria-label="Filtrar por estado de carga" onchange="filterDetectedFiles()">
+                            <option value="">Todas las cargas</option>
+                            <option value="loaded">Cargado</option>
+                            <option value="unloaded">Sin Cargar</option>
+                        </select>
                         <button class="btn cargas-filter-clear" type="button" onclick="clearDetectedFileFilters()">Limpiar filtros</button>
                     </div>
 

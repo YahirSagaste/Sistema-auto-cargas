@@ -150,3 +150,44 @@ def get_cargas_logs(fecha: str = None) -> list:
         if conn:
             try: conn.close()
             except: pass
+
+
+def get_uploaded_file_statuses(file_names: list) -> dict:
+    """Devuelve qué archivos tienen al menos una carga exitosa registrada."""
+    normalized_names = sorted({
+        str(file_name).strip().casefold()
+        for file_name in file_names or []
+        if str(file_name).strip()
+    })
+    if not normalized_names:
+        return {}
+
+    query = """
+        SELECT
+            LOWER(nombre_archivo) AS file_name,
+            BOOL_OR(
+                LOWER(tipo_log) = 'success'
+                AND COALESCE(registros_error, 0) = 0
+                AND (
+                    COALESCE(registros_procesados, 0) > 0
+                    OR POSITION('carga exitosa:' IN LOWER(mensaje)) > 0
+                )
+            ) AS uploaded
+        FROM log_cargas_automaticas
+        WHERE LOWER(nombre_archivo) = ANY(%s)
+        GROUP BY LOWER(nombre_archivo)
+    """
+
+    conn = None
+    try:
+        conn = psycopg2.connect(**Conexiones.config_db_254, client_encoding="utf8")
+        with conn.cursor() as cur:
+            cur.execute(query, (normalized_names,))
+            return {row[0]: bool(row[1]) for row in cur.fetchall()}
+    except Exception as error:
+        print(f"⚠️ [LOGGER DB] Error al consultar estado de cargas: {error}")
+        raise
+    finally:
+        if conn:
+            try: conn.close()
+            except: pass

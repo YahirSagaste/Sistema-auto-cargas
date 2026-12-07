@@ -22,7 +22,7 @@ Aplicación enfocada exclusivamente en **Cargas Automáticas** para **Genesys En
 * Dentro del ZIP se aceptan archivos **CSV** cuyo nombre comience con:
   * `CL_CCM` → Etiquetado como **COPPEL**
   * `CL_CBM` → Etiquetado como **BANCO**
-* Los nombres de los CSV pueden venir opcionalmente precedidos por una fecha de ocho dígitos (por ejemplo: `CL_CCM_CLCN_2_A_A.csv` o `CL_CBM_CLCN_1_A_1_1.csv`).
+* Los nombres de los CSV pueden venir opcionalmente precedidos por una fecha de ocho dígitos (por ejemplo: `20261206_CL_CCM_CLCN_2_A_A.csv` o `20261205_CL_CBM_CLCN_1_A_1_1.csv`).
 
 ### Normalización y grupos divididos
 * En la tabla de archivos detectados se muestran y procesan los CSV provenientes de ZIP de Genesys Engage removiendo el prefijo de fecha.
@@ -46,7 +46,7 @@ Aplicación enfocada exclusivamente en **Cargas Automáticas** para **Genesys En
 * Si no existe la CallingList `_BTC` en la campaña correspondiente, la carga se **bloquea**.
 
 ### Búsqueda, filtros, ejecución y bitácora
-* **Búsqueda y filtro:** La tabla permite buscar por nombre o base (por ejemplo, `CLCN`) y filtrar por estado del mapeo.
+* **Búsqueda y filtro:** La tabla permite buscar por nombre o base (por ejemplo, `CLCN`), filtrar por estado del mapeo y el estado de la carga.
 * **Orden y ejecución:** Los archivos se muestran en **orden alfanumérico natural**. Tanto las cargas manuales como las diarias se ejecutan **en secuencia (sin paralelismo)**.
 * **Errores de mapeo / base de datos:** Si no es posible guardar un mapeo, la bitácora de la interfaz muestra el error detallado devuelto por **PostgreSQL**.
 

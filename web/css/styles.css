@@ -1777,7 +1777,8 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     .cargas-platform-badge,
     .cargas-client-badge,
     .cargas-source-badge,
-    .cargas-mapping-status {
+    .cargas-mapping-status,
+    .cargas-upload-status {
         display: inline-block;
         padding: 3px 7px;
         border-radius: 10px;
@@ -1826,6 +1827,21 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     .cargas-mapping-status.is-pending {
         background: #f5f0e5;
         color: #8a6e31;
+    }
+
+    .cargas-upload-status.is-loaded {
+        background: #e8f4ee;
+        color: #347551;
+    }
+
+    .cargas-upload-status.is-unloaded {
+        background: #f5f0e5;
+        color: #8a6e31;
+    }
+
+    .cargas-upload-status.is-unknown {
+        background: #eef0f2;
+        color: #657581;
     }
 
     .cargas-missing-status {
