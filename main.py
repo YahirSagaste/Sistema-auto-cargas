@@ -16,7 +16,7 @@ log = logging.getLogger(__name__)
 
 # Mantener deshabilitada la verificación y descarga remota mientras el proyecto
 # se ejecute localmente.
-UPDATES_ENABLED = False
+UPDATES_ENABLED = True
 
 
 def resource_path(relative_path):
