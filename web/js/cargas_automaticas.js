@@ -227,9 +227,16 @@ async function handleManualFileSelection(input) {
   }
 
   const acceptedFiles = selectedFiles.filter(file => /\.(csv|zip)$/i.test(file.name));
-  const ignoredCount = selectedFiles.length - acceptedFiles.length;
+  const ignoredFiles = selectedFiles
+    .filter(file => !/\.(csv|zip)$/i.test(file.name))
+    .map(file => `${file.name} (extensión no compatible)`);
   if (acceptedFiles.length === 0) {
-    showCustomToast('Selecciona archivos CSV o ZIP de Genesys Engage.', 'error');
+    const details = ignoredFiles.slice(0, 5).join('; ');
+    logToCargasConsole(
+      `No hay archivos CSV o ZIP compatibles.${details ? ` Archivos seleccionados: ${details}` : ''}`,
+      'error'
+    );
+    showCustomToast('No se encontraron archivos CSV o ZIP compatibles. Revisa la bitácora.', 'error');
     input.value = '';
     return;
   }
@@ -264,11 +271,17 @@ async function handleManualFileSelection(input) {
     });
     manualFiles = Array.from(manualFilesByName.values());
 
-    const totalIgnored = ignoredCount + (result.ignored_count || 0);
+    const totalIgnored = ignoredFiles.length + (result.ignored_count || 0);
     logToCargasConsole(
       `Se agregaron ${preparedItems.length} lista(s) manuales${totalIgnored ? `; se omitieron ${totalIgnored} elemento(s)` : ''}.`,
-      'success'
+      totalIgnored ? 'warn' : 'success'
     );
+    [...ignoredFiles, ...(result.ignored_files || [])]
+      .slice(0, 10)
+      .forEach(detail => logToCargasConsole(`Archivo omitido: ${detail}`, 'warn'));
+    if (totalIgnored > 10) {
+      logToCargasConsole(`Se omitieron ${totalIgnored - 10} elemento(s) más.`, 'warn');
+    }
     await loadDetectedFiles();
   } catch (error) {
     const detail = error && error.message ? error.message : String(error);

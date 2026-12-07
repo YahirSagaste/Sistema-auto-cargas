@@ -43,6 +43,7 @@ def prepare_manual_files(upload_files: list) -> dict:
 
     candidates = []
     ignored_count = 0
+    ignored_files = []
 
     for upload in upload_files:
         if not isinstance(upload, dict):
@@ -52,6 +53,7 @@ def prepare_manual_files(upload_files: list) -> dict:
         extension = Path(file_name).suffix.lower()
         if extension not in {".csv", ".zip"}:
             ignored_count += 1
+            ignored_files.append(f"{file_name} (extensión no compatible)")
             continue
 
         content = _decode_content(upload)
@@ -60,6 +62,7 @@ def prepare_manual_files(upload_files: list) -> dict:
                 candidates.append((file_name, content))
             else:
                 ignored_count += 1
+                ignored_files.append(f"{file_name} (no inicia con CL_CCM o CL_CBM)")
             continue
 
         zip_csv_count = 0
@@ -78,17 +81,29 @@ def prepare_manual_files(upload_files: list) -> dict:
 
         if not zip_csv_count:
             ignored_count += 1
+            ignored_files.append(
+                f"{file_name} (no contiene CSV con prefijo CL_CCM o CL_CBM)"
+            )
 
     unique_candidates = {}
     for source_name, content in candidates:
         key = source_name.casefold()
         if key in unique_candidates:
             ignored_count += 1
+            ignored_files.append(f"{source_name} (duplicado)")
             continue
         unique_candidates[key] = (source_name, content)
 
     if not unique_candidates:
-        raise ValueError("No se encontraron CSV válidos con prefijo CL_CCM o CL_CBM.")
+        rejected_details = "; ".join(ignored_files[:10])
+        omitted_count = max(0, len(ignored_files) - 10)
+        details = f" Archivos revisados: {rejected_details}."
+        if omitted_count:
+            details += f" Y {omitted_count} más."
+        raise ValueError(
+            "No se encontraron CSV válidos con extensión .csv y prefijo "
+            f"CL_CCM o CL_CBM.{details if ignored_files else ''}"
+        )
 
     source_names = [source_name for source_name, _ in unique_candidates.values()]
     normalized_names = _normalize_engage_filenames(source_names)
@@ -134,4 +149,5 @@ def prepare_manual_files(upload_files: list) -> dict:
     return {
         "items": prepared_files,
         "ignored_count": ignored_count,
+        "ignored_files": ignored_files,
     }

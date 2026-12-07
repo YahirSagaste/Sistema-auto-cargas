@@ -202,7 +202,7 @@ if __name__ == "__main__":
     app_mutex = ctypes.windll.kernel32.CreateMutexW(
         None,
         False,
-        "CcCobranza_Mexico_App_Mutex",
+        "Cargas_Automaticas_App_Mutex",
     )
 
     if ctypes.windll.kernel32.GetLastError() == 183:
@@ -268,6 +268,7 @@ if __name__ == "__main__":
         )
         close_button.pack(pady=(0, 20))
         alert.mainloop()
+        sys.exit(0)
 
     if UPDATES_ENABLED:
         limpiar_archivos_viejos()
